@@ -20,7 +20,9 @@ pnpm desktop     # run the ACES Manager desktop app (Tauri dev)
 pnpm seed        # copy data/*.js into Supabase (see below)
 ```
 
-There is no test suite and no linter (Next 16 removed `next lint`). `pnpm build` is the check.
+There is no test suite and no linter (Next 16 removed `next lint`). `pnpm build` is the check; CI (`.github/workflows/ci.yml`) runs it plus `pnpm --filter desktop build` on every PR.
+
+`main` is protected: changes land through squash-merged pull requests that need a passing Vercel check, and merged branches are deleted automatically. Use Conventional Commits. Contributor-facing docs are README.md, CONTRIBUTING.md, SECURITY.md and CODE_OF_CONDUCT.md; keep them in step with architecture changes.
 
 ## Architecture
 
