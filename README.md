@@ -1,91 +1,119 @@
-# CSE Department Website
+<div align="center">
+  <img src="public/aces.png" alt="ACES logo" width="120" />
 
-Welcome to the CSE Department website developed by Rahul A B! This website is built using the Next.js framework and incorporates various technologies such as Tailwind CSS, Swipe.js, and more. This README provides an overview of the project structure, dependencies, and instructions for running and deploying the website.
+  <h1>ACES Website</h1>
 
-## Table of Contents
+  <p>
+    The website of <strong>ACES</strong>, the association of the Department of Computer Science and Engineering,
+    Sahrdaya College of Engineering &amp; Technology, Kodakara, with a desktop app for managing its content.
+  </p>
 
-- [Project Structure](#project-structure)
-- [Dependencies](#dependencies)
-- [Getting Started With Next.js](#getting-started-with-nextjs)
-- [Deploy on Vercel](#deploy-on-vercel)
-- [Tailwind CSS](#tailwind-css)
-- [Contributing](#contributing)
+  <p>
+    <a href="https://aces-web.vercel.app"><strong>Live site</strong></a> ·
+    <a href="CONTRIBUTING.md">Contributing</a> ·
+    <a href="https://github.com/klrab3490/aces-website/issues/new/choose">Report an issue</a>
+  </p>
 
-## Project Structure
+  <p>
+    <a href="https://github.com/klrab3490/aces-website/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/klrab3490/aces-website/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3b3ca8" /></a>
+    <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-3b3ca8" /></a>
+  </p>
+</div>
 
-The project structure is organized as follows:
+## Features
 
-- **app/**: Contains Next.js pages for different routes.
-- **components/**: Reusable React components used across the website.
-- **styles/**: CSS styles, with Tailwind CSS integrated.
-- **public/**: Static assets like images and fonts.
+- **Department website:** events, student projects, team, faculty, clubs and achievements, with light and dark themes.
+- **Study materials:** module-wise KTU notes, previous year question papers and lab links for all eight semesters.
+- **ACES Manager:** a desktop app where allow-listed editors update site content without touching code.
+  Changes appear on the site within a minute.
 
-## Dependencies
+## Tech stack
 
-- [Next.js](https://nextjs.org/) 16 (App Router, Turbopack) with React 19
-- [Tailwind CSS](https://tailwindcss.com/) v4
-- [shadcn/ui](https://ui.shadcn.com/) components (built on [Base UI](https://base-ui.com/)) and [Lucide](https://lucide.dev/) icons
-- [Motion](https://motion.dev/) for animation
-- [next-themes](https://github.com/pacocoursey/next-themes) for light/dark mode
-- [Swiper](https://swiperjs.com/) carousels and [React Icons](https://react-icons.github.io/react-icons/) brand icons
+| Part | Built with |
+| --- | --- |
+| Website | [Next.js](https://nextjs.org) 16 (App Router), React 19, [Tailwind CSS](https://tailwindcss.com) 4, [shadcn/ui](https://ui.shadcn.com), [Motion](https://motion.dev), Swiper |
+| Desktop app | [Tauri](https://tauri.app) 2, Vite, React, shadcn/ui |
+| Content & auth | [Supabase](https://supabase.com) (Postgres with Row Level Security, Auth, Storage) |
+| Hosting | [Vercel](https://vercel.com) |
 
-## Getting Started With Next.js
+## Project structure
 
-Step 1 : **Install [Node JS](https://nodejs.org/en)** 
+```
+.
+├── app/                  # Website routes (Next.js App Router)
+│   ├── api/revalidate/   # Refreshes cached content after an edit in ACES Manager
+│   └── studymaterial/    # Semester → Notes / PreYearQuestion → course pages
+├── components/           # Website components (components/ui = shadcn/ui)
+├── data/                 # Fallback content, also the seed for Supabase
+├── lib/                  # Content fetching, icons, helpers
+├── apps/desktop/         # ACES Manager (Tauri + React)
+├── packages/content/     # Shared content model and seed script
+├── supabase/             # Database migrations and auth config
+└── public/               # Static assets
+```
 
-Step 2 : **Install [pnpm](https://pnpm.io/installation) and the dependencies.**
+## Getting started
+
+**Prerequisites:** [Node.js](https://nodejs.org) 22 or later and [pnpm](https://pnpm.io/installation).
+To build the desktop app you also need [Rust](https://www.rust-lang.org/tools/install).
 
 ```bash
+git clone https://github.com/klrab3490/aces-website.git
+cd aces-website
 pnpm install
+pnpm dev            # http://localhost:3000
 ```
 
-Step 3 : Run the development server:
+That's all you need to work on the website. Without Supabase credentials it uses the content in `data/`.
+
+### Connecting to Supabase (optional)
+
+Copy `.env.example` to `.env.local` and fill in a Supabase project's URL and publishable key. To run
+Supabase locally instead, install the [Supabase CLI](https://supabase.com/docs/guides/local-development)
+and Docker, then:
 
 ```bash
-pnpm dev
+supabase start                                   # local stack with the schema applied
+SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_SECRET_KEY=<secret from `supabase status`> \
+  pnpm seed --admin you@example.com              # load data/ and make yourself an admin
 ```
 
-Step 4 : Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sign-in codes sent by the local stack appear in Mailpit at http://127.0.0.1:54324.
 
-Step 5 : You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Run the website in development |
+| `pnpm build` | Production build of the website (this is the main check) |
+| `pnpm start` | Serve the production build |
+| `pnpm desktop` | Run ACES Manager with hot reload |
+| `pnpm --filter desktop tauri build` | Build the desktop app installer |
+| `pnpm seed` | Copy `data/*.js` into Supabase (`--reset`, `--admin <email>`) |
 
-Step 6 : **Upload code to your Github profile as a repository.**
+## How content works
 
-### Learn More
+Content lives in Supabase. The website reads published rows and caches them. When an editor saves in
+ACES Manager, the app calls the site's `/api/revalidate`, which refreshes the cache. If Supabase isn't
+configured or can't be reached, the site uses `data/` instead, so it always builds. More detail in
+[`apps/desktop/README.md`](apps/desktop/README.md).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-
-## Content manager (desktop app)
-
-Site content (events, projects, team, faculty, clubs, achievements, stats) lives in a Supabase database
-and is edited with **ACES Manager**, a desktop app in `apps/desktop`. Only emails an admin has added can
-sign in; changes appear on the website within a minute.
-
-1. Copy `.env.example` to `.env.local` and fill in the Supabase URL and publishable key.
-2. `pnpm install`, then `pnpm desktop` to run the app, or see `apps/desktop/README.md` to build it.
-3. The website needs the same `NEXT_PUBLIC_SUPABASE_*` variables in Vercel.
-
-## Tailwind CSS
-
-This project is built with [Tailwind CSS](https://tailwindcss.com/), a utility-first CSS framework. Tailwind CSS allows you to quickly build modern and responsive user interfaces by providing low-level utility classes that can be composed to create complex designs.
+Study-material pages are regular files under `app/studymaterial/`, so they're updated through pull requests.
 
 ## Contributing
-- If you'd like to contribute to the project, please contact Mr. Rahul A B
-    - [Whatsapp](https://wa.me/7994542331?text=Hi)
-    - [Instagram](https://www.instagram.com/direct/t/110676937217915)
-- Alternatively, you can fork this repository, make changes, and commit back. If I find that the feature is needed, I will update the code on the college website.
 
+Contributions are welcome, from fixing a typo in the notes to building new features. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow our
+[Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
-## Deploy on Vercel
+## Credits
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Built and maintained by [Rahul A B](https://github.com/klrab3490), with Jose Antony,
+[Vivek K J](https://www.vivekkj.in), [Joel Jaison](https://www.joeljaison.me) and
+[all our contributors](https://github.com/klrab3490/aces-website/graphs/contributors).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## License
+
+[MIT](LICENSE). Study materials, logos and photos belong to their respective owners and are included
+for the students of the department.
