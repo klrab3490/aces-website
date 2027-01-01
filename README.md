@@ -94,6 +94,10 @@ Sign-in codes sent by the local stack appear in Mailpit at http://127.0.0.1:5432
 
 ## How content works
 
+> **Demo setup:** the hosted Supabase project is seeded and secured, but email sign-in for ACES Manager
+> and the Vercel environment variables are not set up yet, so the live site still shows `data/`. See
+> [Finishing production setup](apps/desktop/README.md#finishing-production-setup).
+
 Content lives in Supabase. The website reads published rows and caches them. When an editor saves in
 ACES Manager, the app calls the site's `/api/revalidate`, which refreshes the cache. If Supabase isn't
 configured or can't be reached, the site uses `data/` instead, so it always builds. More detail in

@@ -283,6 +283,8 @@
       // },
 
       // Sign-in emails carry a one-time code for the desktop app.
+      // On the hosted free plan, custom templates need a custom SMTP provider (set in the dashboard)
+      // before `supabase config push --remote` will succeed. See apps/desktop/README.md.
       "template": {
         "magic_link": {
           "subject": "Your ACES Manager sign-in code",

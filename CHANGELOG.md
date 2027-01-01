@@ -12,6 +12,10 @@ Notable changes to this project. The format is based on [Keep a Changelog](https
 - Open-source project files: license, contributing guide, code of conduct, security policy, issue and PR
   templates, CI and Dependabot.
 
+### Known limitations
+- Demo setup: email sign-in for ACES Manager isn't enabled on the hosted Supabase project (it needs a
+  custom SMTP provider), and the live site still serves the fallback content in `data/`.
+
 ## [0.2.0] - 2027-01-01
 
 ### Changed
