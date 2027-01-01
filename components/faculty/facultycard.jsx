@@ -1,15 +1,8 @@
-"use client"
+import { PersonCard } from "@/components/person-card";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-
-import { AiFillInstagram, AiFillLinkedin } from "react-icons/ai";
-import { MdEmail } from "react-icons/md";
-import { FaGlobe } from "react-icons/fa";
-
-import satheesh from "@public/img/faculty/satheesh.jpeg";
-import sundar from "@public/img/faculty/sundar.jpeg";
-import Link from 'next/link';
+import satheesh from "@/public/img/faculty/satheesh.jpeg";
+import sundar from "@/public/img/faculty/sundar.jpeg";
 
 const FacultyCard = () => {
     const data = [
@@ -227,26 +220,20 @@ const FacultyCard = () => {
     ];
     
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {data.map((data, index) => (
-                <div key={index} className={`max-w-sm border rounded-lg shadow mb-4`}>
-                    <div className="flex items-center justify-center p-3">
-                        <Image className="rounded-lg" src={data.img} alt={data.name} width={150} height={150} />
-                    </div>
-                    <div className="p-2">
-                        <h5 className="flex-center text-2xl text-center font-bold tracking-tight">{data.name}</h5>
-                        <p className="flex-center text-center mb-3 font-normal text-gray-400"> {data.position} </p>
-                        <div className="flex-center space-x-4 mb-2">{}
-                            { data.instagram ? <Link href={data.instagram}> <AiFillInstagram size={30} /> </Link> : "" }
-                            { data.linkedin ? <Link href={data.linkedin}> <AiFillLinkedin size={30} /> </Link> : "" }
-                            { data.email ? <Link href={data.email}> <MdEmail size={30} /> </Link> : "" }
-                            { data.website ? <Link href={data.website}> <FaGlobe size={25} /> </Link> : "" }
-                        </div>
-                    </div>
-                </div>
+        <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" gap={0.03}>
+            {data.map((person) => (
+                <StaggerItem key={person.id}>
+                    <PersonCard
+                        name={person.name}
+                        role={person.position}
+                        note={person.doing}
+                        image={person.img || null}
+                        links={person}
+                    />
+                </StaggerItem>
             ))}
-        </div>
+        </Stagger>
     );
-}
+};
 
 export default FacultyCard;
