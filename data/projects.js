@@ -1,4 +1,4 @@
-import cs_alert from "@/components/project/img/cs-alert-system.png";
+import cs_alert from "@/components/project/img/cs-alert-system.jpg";
 import mobilEASE from "@/components/project/img/mobilEASE.jpg";
 import ktulabwork from "@/components/project/img/ktulabwork.jpg";
 
@@ -10,7 +10,7 @@ export const projects = [
     image: cs_alert,
     name: "CS Library Alert System",
     description:
-      "Lets students search the library for the books they need. If a book is currently out, add it to your cart to be notified when it's back. It also reminds you of your book return dates.",
+      "Search the CS department library, see how many copies are in right now, and borrow a book or save it to your wishlist for later. It also reminds you of your return dates.",
     tags: ["Next.js", "Firebase"],
     github: "https://github.com/klrab3490/cs-library-alert-system",
     website: "https://cs-library-alert-system.vercel.app/",
