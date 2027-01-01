@@ -1,6 +1,13 @@
+import { studyMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 
+export const metadata = studyMetadata({
+  semester: 3,
+  kind: "Notes",
+  code: "CST205",
+  name: "Object Oriented Programming Using Java",
+});
 const page = () => {
   return (
     <section className="w-full flex-col">

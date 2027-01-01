@@ -1,6 +1,13 @@
+import { studyMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 
+export const metadata = studyMetadata({
+  semester: 3,
+  kind: "Notes",
+  code: "MAT203",
+  name: "Discrete Mathematical Structures",
+});
 const page = () => {
   return (
     <section className="w-full flex-col">
