@@ -63,6 +63,16 @@ To learn more about Next.js, take a look at the following resources:
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
 
+## Content manager (desktop app)
+
+Site content (events, projects, team, faculty, clubs, achievements, stats) lives in a Supabase database
+and is edited with **ACES Manager**, a desktop app in `apps/desktop`. Only emails an admin has added can
+sign in; changes appear on the website within a minute.
+
+1. Copy `.env.example` to `.env.local` and fill in the Supabase URL and publishable key.
+2. `pnpm install`, then `pnpm desktop` to run the app, or see `apps/desktop/README.md` to build it.
+3. The website needs the same `NEXT_PUBLIC_SUPABASE_*` variables in Vercel.
+
 ## Tailwind CSS
 
 This project is built with [Tailwind CSS](https://tailwindcss.com/), a utility-first CSS framework. Tailwind CSS allows you to quickly build modern and responsive user interfaces by providing low-level utility classes that can be composed to create complex designs.
