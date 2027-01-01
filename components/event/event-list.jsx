@@ -3,7 +3,6 @@ import { CalendarDays } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { GeneratedCover } from "@/components/generated-cover";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import { events } from "@/data/events";
 
 const categoryIcon = {
   Competition: "Trophy",
@@ -14,7 +13,7 @@ const categoryIcon = {
   Visit: "Briefcase",
 };
 
-export function EventList() {
+export function EventList({ events }) {
   return (
     <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {events.map((e) => (
@@ -26,7 +25,7 @@ export function EventList() {
                   src={e.image}
                   alt={`${e.title} poster`}
                   fill
-                  placeholder="blur"
+                  placeholder={typeof e.image === "object" ? "blur" : "empty"}
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />

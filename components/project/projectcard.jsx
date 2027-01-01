@@ -5,11 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GeneratedCover } from "@/components/generated-cover";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import { projects as allProjects } from "@/data/projects";
 
 const external = { target: "_blank", rel: "noreferrer" };
 
-export default function ProjectCard({ limit }) {
+export default function ProjectCard({ projects: allProjects, limit }) {
   const projects = limit ? allProjects.slice(0, limit) : allProjects;
 
   return (
@@ -22,7 +21,7 @@ export default function ProjectCard({ limit }) {
                 <Image
                   src={p.image}
                   alt={p.name}
-                  placeholder="blur"
+                  placeholder={typeof p.image === "object" ? "blur" : "empty"}
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 />

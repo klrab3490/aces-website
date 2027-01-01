@@ -3,12 +3,16 @@ import { EventList } from "@/components/event/event-list";
 import { PageHeader, SectionHeading } from "@/components/page-header";
 import { Reveal } from "@/components/motion/reveal";
 
+import { getEvents } from "@/lib/content";
+
 export const metadata = {
   title: "Events",
   description: "Event highlights and past events organised by ACES.",
 };
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const events = await getEvents();
+
   return (
     <>
       <PageHeader
@@ -20,13 +24,13 @@ export default function EventsPage() {
       <section className="pb-16">
         <SectionHeading eyebrow="Gallery" title="Event highlights" />
         <Reveal>
-          <Gallery />
+          <Gallery events={events} />
         </Reveal>
       </section>
 
       <section className="py-16">
         <SectionHeading eyebrow="Archive" title="All events" />
-        <EventList />
+        <EventList events={events} />
       </section>
     </>
   );
