@@ -22,45 +22,27 @@ The project structure is organized as follows:
 
 ## Dependencies
 
-The main dependencies for this project include:
-
-a. **Frontend Dependencies:**
-   - [Next.js](https://nextjs.org/) v13.5.4
-   - [React](https://reactjs.org/) v18
-   - [React DOM](https://reactjs.org/docs/react-dom.html) v18.2.0
-   - [Tailwind CSS](https://tailwindcss.com/) v3
-   - [@material-tailwind/react](https://www.npmjs.com/package/@material-tailwind/react) v2.1.4
-   - [React Icons](https://react-icons.github.io/react-icons/) v4.11.0
-   - [Sharp](https://www.npmjs.com/package/sharp) v0.32.6
-   - [Swiper](https://swiperjs.com/) v10.3.1
-
-b. **Development Dependencies:**
-   - [Autoprefixer](https://www.npmjs.com/package/autoprefixer) v10
-   - [PostCSS](https://postcss.org/) v8
-   - [Tailwind CSS](https://tailwindcss.com/) v3
-
-Make sure to check the respective documentation for each dependency for more details on their usage and features.
+- [Next.js](https://nextjs.org/) 16 (App Router, Turbopack) with React 19
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- [shadcn/ui](https://ui.shadcn.com/) components (built on [Base UI](https://base-ui.com/)) and [Lucide](https://lucide.dev/) icons
+- [Motion](https://motion.dev/) for animation
+- [next-themes](https://github.com/pacocoursey/next-themes) for light/dark mode
+- [Swiper](https://swiperjs.com/) carousels and [React Icons](https://react-icons.github.io/react-icons/) brand icons
 
 ## Getting Started With Next.js
 
 Step 1 : **Install [Node JS](https://nodejs.org/en)** 
 
-Step 2 : **Create a floder and open terminal within that folder.**
-Type 
+Step 2 : **Install [pnpm](https://pnpm.io/installation) and the dependencies.**
+
 ```bash
-npx create-next-app@latest 
+pnpm install
 ```
 
-Step 3 : First, run the development server:
+Step 3 : Run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
 Step 4 : Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
