@@ -3,10 +3,9 @@
 Desktop app (Tauri 2 + React + shadcn/ui) for editing the ACES website's content, backed by the
 `aces-website` Supabase project.
 
-> **Status: demo setup.** The database, content and permissions are live, but email sign-in is not
-> turned on for the hosted Supabase project yet, so editors can't sign in to the built app. See
-> [Finishing production setup](#finishing-production-setup). Everything works against a local
-> Supabase stack (`supabase start`), where sign-in codes appear in Mailpit.
+> **Status:** sign-in works against the hosted Supabase project (custom SMTP and auth config are in
+> place). The live website doesn't read from Supabase until its Vercel environment variables are set;
+> see [Finishing production setup](#finishing-production-setup).
 
 ## Run
 
@@ -35,7 +34,7 @@ after changing them. The publishable key is safe to ship; every write is checked
 
 ## Finishing production setup
 
-These steps are deliberately left undone while the project is a demo.
+Steps 1 and 2 are done for the `aces-website` project. They're kept here for setting up a new project.
 
 ### 1. Connect an email provider (SMTP)
 
@@ -70,8 +69,8 @@ Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the
 
 `pnpm --filter desktop tauri build`, then sign in with an admin email and add the other editors.
 
-### What's safe in the meantime
+### Security without step 2
 
-Until step 2 is done the allow-list hook is off, so anyone could try to create an account with the
-publishable key. That account can't change anything: every write is checked against the `editors`
-table by Row Level Security, and only published content is readable.
+Until step 2 is done the allow-list hook is off, so anyone could create an account with the
+publishable key. That account still can't change anything: every write is checked against the
+`editors` table by Row Level Security, and only published content is readable.

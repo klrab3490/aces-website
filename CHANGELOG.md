@@ -13,8 +13,7 @@ Notable changes to this project. The format is based on [Keep a Changelog](https
   templates, CI and Dependabot.
 
 ### Known limitations
-- Demo setup: email sign-in for ACES Manager isn't enabled on the hosted Supabase project (it needs a
-  custom SMTP provider), and the live site still serves the fallback content in `data/`.
+- The live site serves the fallback content in `data/` until the Supabase environment variables are set in Vercel.
 
 ## [0.2.0] - 2027-01-01
 
