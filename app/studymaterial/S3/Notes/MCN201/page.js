@@ -4,11 +4,11 @@ import Link from 'next/link';
 const page = () => {
     return (
         <section className='w-full flex-col'>
-            <h1 className='head_text font-bold text-black text-4xl flex sm:text-flex justify-center'>
+            <h1 className='head_text font-bold text-foreground text-4xl flex sm:text-flex justify-center'>
                 <Link href={"/studymaterial/S3"}><div className='underline'>Semester 3 : Notes : Sustainable Engineering</div></Link>
             </h1>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 1:- Sustainability</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 1:- Sustainability</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -23,7 +23,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 2:- Environmental Pollution</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 2:- Environmental Pollution</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -36,7 +36,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 3:- Environmental Management Standards</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 3:- Environmental Management Standards</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -53,7 +53,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 4:- Resources And Their Utilisation</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 4:- Resources And Their Utilisation</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -71,7 +71,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 5:- Sustainability Practices</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 5:- Sustainability Practices</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>

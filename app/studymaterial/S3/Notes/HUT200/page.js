@@ -4,11 +4,11 @@ import Link from 'next/link';
 const page = () => {
     return (
         <section className='w-full flex-col'>
-            <h1 className='head_text font-bold text-black flex text-4xl sm:text-flex justify-center'>
+            <h1 className='head_text font-bold text-foreground flex text-4xl sm:text-flex justify-center'>
                 <Link href={"/studymaterial/S3"}><div className='underline'>Semester 3 : Notes : Professional Ethics</div></Link>
             </h1>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 1:- Human Values</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 1:- Human Values</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -22,7 +22,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 2:- Engineering Ethics & Professionalism</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 2:- Engineering Ethics & Professionalism</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -39,7 +39,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 3:- Engineering as Social Experimentation</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 3:- Engineering as Social Experimentation</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -54,7 +54,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 4:- Responsibilities and Rights</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 4:- Responsibilities and Rights</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
@@ -76,7 +76,7 @@ const page = () => {
                 </div>
             </div>
             <div className=''>
-                <h3 className='p-5 font-bold text-black text-xl'>Module 5:- Global Ethical Issues</h3>
+                <h3 className='p-5 font-bold text-foreground text-xl'>Module 5:- Global Ethical Issues</h3>
                 <div className='ml-10'>
                     <div className='underline'>Syllabus<br/></div>
                     <ul className='ml-5 mb-5 list-disc'>
