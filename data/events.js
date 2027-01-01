@@ -2,10 +2,22 @@ import coding from "@/components/eventcard/img/coding.jpeg";
 import football from "@/components/eventcard/img/football.jpeg";
 import project from "@/components/eventcard/img/project.jpeg";
 import webdev from "@/components/eventcard/img/webdev.jpeg";
+import padiyirakkam from "@/components/eventcard/img/padiyirakkam-2026.jpg";
 
 // Entries with a poster use details printed on that poster.
 // Entries marked sample: true are placeholders.
 export const events = [
+  {
+    slug: "padiyirakkam-2026",
+    title: "പടിയിറക്കം · Farewell 2026",
+    category: "Celebration",
+    date: "2026-03-30",
+    dateLabel: "30 Mar 2026 · 2–4 PM",
+    image: padiyirakkam,
+    description:
+      "ACES's farewell for the CSE batch of 2022–2026, held at the Multipurpose Indoor Stadium: one last afternoon to relive the moments and celebrate the journey together.",
+    register: "https://www.instagram.com/p/DWYHIWdEzKE/",
+  },
   {
     slug: "mega-coding-challenge",
     title: "Mega Coding Challenge",
