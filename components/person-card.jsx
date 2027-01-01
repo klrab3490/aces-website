@@ -13,8 +13,7 @@ const linkTypes = {
 };
 
 // Skip empty and placeholder values such as "", "a" or "mailto: @domain".
-const isRealLink = (url) =>
-  typeof url === "string" && /^(https?:\/\/|mailto:[^\s@]+@)/.test(url.trim());
+const isRealLink = (url) => typeof url === "string" && /^(https?:\/\/|mailto:[^\s@]+@)/.test(url.trim());
 
 const initials = (name) => {
   const words = name
@@ -42,9 +41,11 @@ export function PersonCard({ name, role, note, image, links = {} }) {
           </span>
         )}
       </div>
-      <h3 className="mt-4 font-semibold leading-snug">{cleanName}</h3>
+      <h3 className="mt-4 leading-snug font-semibold">{cleanName}</h3>
       {role && <p className="mt-1 text-sm text-muted-foreground">{role}</p>}
-      {note && <p className="mt-2 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">{note}</p>}
+      {note && (
+        <p className="mt-2 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">{note}</p>
+      )}
       {available.length > 0 && (
         <div className="mt-auto flex gap-1 pt-4">
           {available.map(([key, { icon: Icon, label }]) => (

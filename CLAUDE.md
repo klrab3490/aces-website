@@ -15,12 +15,15 @@ pnpm install
 pnpm dev         # dev server at http://localhost:3000
 pnpm build       # production build; use this to verify changes
 pnpm start       # serve the production build
+pnpm lint        # ESLint (pnpm lint:fix to auto-fix)
+pnpm format      # Prettier, writes changes (pnpm format:check to verify)
+pnpm check       # lint + format check + website build + desktop build, same as CI
 pnpm dlx shadcn@latest add <component>   # add a shadcn/ui component
 pnpm desktop     # run the ACES Manager desktop app (Tauri dev)
 pnpm seed        # copy data/*.js into Supabase (see below)
 ```
 
-There is no test suite and no linter (Next 16 removed `next lint`). `pnpm build` is the check; CI (`.github/workflows/ci.yml`) runs it plus `pnpm --filter desktop build` on every PR.
+There is no test suite. Linting is ESLint 9 flat config (`eslint.config.mjs`: `eslint-config-next/core-web-vitals` plus `eslint-config-prettier`, with Next-only rules off for `apps/desktop`); Next 16 removed `next lint`, so it runs through the ESLint CLI. ESLint is pinned to 9 because eslint-config-next's plugins don't support 10 yet. Formatting is Prettier (`.prettierrc.json`, with `prettier-plugin-tailwindcss` sorting classes; print width 110). Run `pnpm check` before opening a PR; CI (`.github/workflows/ci.yml`) runs the same steps. The React Compiler lint rules are on: don't create components during render (use `DynamicIcon` from `lib/icons.js` for icons by name) and don't call setState synchronously in effects.
 
 `main` is protected: changes land through squash-merged pull requests that need a passing Vercel check, and merged branches are deleted automatically. Use Conventional Commits. Contributor-facing docs are README.md, CONTRIBUTING.md, SECURITY.md and CODE_OF_CONDUCT.md; keep them in step with architecture changes.
 

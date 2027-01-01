@@ -1,4 +1,4 @@
-import { getIcon } from "@/lib/icons";
+import { DynamicIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 // Stable hue per string so each cover keeps its colour between builds.
@@ -10,7 +10,6 @@ const hueFor = (seed) => {
 
 /** Decorative cover for items that have no image. */
 export function GeneratedCover({ seed, icon, label, className }) {
-  const Icon = getIcon(icon);
   const hue = hueFor(seed);
 
   return (
@@ -23,10 +22,10 @@ export function GeneratedCover({ seed, icon, label, className }) {
           oklch(0.35 0.12 ${hue})`,
       }}
     >
-      <div className="bg-grid absolute inset-0 opacity-40 [--foreground:white]" />
+      <div className="absolute inset-0 bg-grid opacity-40 [--foreground:white]" />
       <div className="relative flex flex-col items-center gap-2 text-white">
         <span className="grid size-14 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
-          <Icon className="size-7" />
+          <DynamicIcon name={icon} className="size-7" />
         </span>
         {label && <span className="text-xs font-medium tracking-widest uppercase opacity-80">{label}</span>}
       </div>

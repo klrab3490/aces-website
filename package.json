@@ -17,6 +17,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:desktop": "pnpm --filter desktop build",
+    "check": "pnpm lint && pnpm format:check && pnpm build && pnpm build:desktop",
     "seed": "node --env-file-if-exists=.env.local packages/content/scripts/seed.mjs",
     "desktop": "pnpm --filter desktop tauri dev"
   },
@@ -40,7 +46,13 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.3.0",
+    "globals": "^17.15.1",
     "postcss": "^8.5.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5"
   }
 }

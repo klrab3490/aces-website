@@ -2,7 +2,14 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { publish } from "@/lib/publish";
@@ -10,7 +17,13 @@ import { supabase } from "@/lib/supabase";
 import { Field } from "@/views/fields";
 
 const slugify = (s) =>
-  s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-");
 
 export function ItemEditor({ config, collectionKey, row, nextSortOrder, onClose, onSaved }) {
   const isNew = !row.id;
@@ -31,15 +44,18 @@ export function ItemEditor({ config, collectionKey, row, nextSortOrder, onClose,
 
   async function save(e) {
     e.preventDefault();
-    const missing = config.fields.find((f) => f.required && (values[f.name] === undefined || values[f.name] === ""));
+    const missing = config.fields.find(
+      (f) => f.required && (values[f.name] === undefined || values[f.name] === ""),
+    );
     if (missing) return toast.error(`${missing.label} is required.`);
 
     setSaving(true);
     const payload = Object.fromEntries(
-      [...config.fields.map((f) => f.name), "published", "is_sample"].map((k) => [k, values[k] ?? null])
+      [...config.fields.map((f) => f.name), "published", "is_sample"].map((k) => [k, values[k] ?? null]),
     );
     for (const f of config.fields) {
-      if (payload[f.name] === null && ["text", "textarea", "select"].includes(f.type) && !f.required) payload[f.name] = "";
+      if (payload[f.name] === null && ["text", "textarea", "select"].includes(f.type) && !f.required)
+        payload[f.name] = "";
       if (f.type === "tags" && !payload[f.name]) payload[f.name] = [];
       if (f.type === "links" && !payload[f.name]) payload[f.name] = {};
     }
@@ -50,7 +66,9 @@ export function ItemEditor({ config, collectionKey, row, nextSortOrder, onClose,
     const { error } = await query;
     setSaving(false);
     if (error) {
-      return toast.error(error.code === "23505" ? "That slug is already used by another item." : error.message);
+      return toast.error(
+        error.code === "23505" ? "That slug is already used by another item." : error.message,
+      );
     }
     await publish();
     onSaved();
@@ -61,7 +79,9 @@ export function ItemEditor({ config, collectionKey, row, nextSortOrder, onClose,
       <DialogContent className="flex max-h-[85vh] flex-col gap-0 p-0 sm:max-w-2xl">
         <form onSubmit={save} className="flex min-h-0 flex-1 flex-col">
           <DialogHeader className="border-b p-6">
-            <DialogTitle className="text-lg">{isNew ? `New ${config.singular.toLowerCase()}` : `Edit ${config.singular.toLowerCase()}`}</DialogTitle>
+            <DialogTitle className="text-lg">
+              {isNew ? `New ${config.singular.toLowerCase()}` : `Edit ${config.singular.toLowerCase()}`}
+            </DialogTitle>
             <DialogDescription>Changes go live on the website when you save.</DialogDescription>
           </DialogHeader>
 
@@ -72,7 +92,12 @@ export function ItemEditor({ config, collectionKey, row, nextSortOrder, onClose,
                   {field.label}
                   {field.required && <span className="text-destructive">*</span>}
                 </Label>
-                <Field field={field} value={values[field.name]} onChange={(v) => set(field.name, v)} folder={collectionKey} />
+                <Field
+                  field={field}
+                  value={values[field.name]}
+                  onChange={(v) => set(field.name, v)}
+                  folder={collectionKey}
+                />
                 {field.help && <p className="text-xs text-muted-foreground">{field.help}</p>}
               </div>
             ))}
@@ -96,7 +121,9 @@ export function ItemEditor({ config, collectionKey, row, nextSortOrder, onClose,
           </div>
 
           <DialogFooter className="m-0 border-t p-4">
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
             <Button type="submit" disabled={saving}>
               {saving && <Loader2 className="animate-spin" />} {isNew ? "Create" : "Save changes"}
             </Button>

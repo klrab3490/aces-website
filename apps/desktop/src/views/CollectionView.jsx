@@ -3,8 +3,14 @@ import { ArrowDown, ArrowUp, ImageOff, Pencil, Plus, Search, Trash2 } from "luci
 import { toast } from "sonner";
 import { collections } from "@aces/content";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
-  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,7 +22,7 @@ import { supabase } from "@/lib/supabase";
 import { getIcon } from "@/lib/icons";
 import { ItemEditor } from "@/views/ItemEditor";
 
-const display = (v) => (Array.isArray(v) ? v.join(" · ") : v ?? "");
+const display = (v) => (Array.isArray(v) ? v.join(" · ") : (v ?? ""));
 
 export function CollectionView({ collectionKey }) {
   const config = collections[collectionKey];
@@ -27,19 +33,29 @@ export function CollectionView({ collectionKey }) {
   const hasImages = config.fields.some((f) => f.type === "image");
   const hasIcon = config.fields.some((f) => f.type === "icon");
 
+  const fetchRows = useCallback(
+    () => supabase.from(config.table).select("*").order("sort_order").order("created_at"),
+    [config.table],
+  );
+
   const load = useCallback(async () => {
-    const { data, error } = await supabase
-      .from(config.table)
-      .select("*")
-      .order("sort_order")
-      .order("created_at");
+    const { data, error } = await fetchRows();
     if (error) return toast.error(error.message);
     setRows(data);
-  }, [config.table]);
+  }, [fetchRows]);
 
+  // Ignore a response that arrives after the user has switched to another collection.
   useEffect(() => {
-    load();
-  }, [load]);
+    let current = true;
+    fetchRows().then(({ data, error }) => {
+      if (!current) return;
+      if (error) toast.error(error.message);
+      else setRows(data);
+    });
+    return () => {
+      current = false;
+    };
+  }, [fetchRows]);
 
   const filtered = useMemo(() => {
     if (!rows) return null;
@@ -66,7 +82,7 @@ export function CollectionView({ collectionKey }) {
     setRows(next);
     // Renumber so order is stable even if older rows shared a sort_order.
     const results = await Promise.all(
-      next.map((r, i) => (r.sort_order === i ? true : update(r.id, { sort_order: i }, { silent: true })))
+      next.map((r, i) => (r.sort_order === i ? true : update(r.id, { sort_order: i }, { silent: true }))),
     );
     if (results.every(Boolean)) await publish();
     load();
@@ -100,7 +116,12 @@ export function CollectionView({ collectionKey }) {
         <div className="flex gap-2">
           <div className="relative">
             <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search" className="w-56 pl-8" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search"
+              className="w-56 pl-8"
+            />
           </div>
           <Button onClick={() => setEditing({})}>
             <Plus data-icon="inline-start" /> New {config.singular.toLowerCase()}
@@ -151,27 +172,59 @@ export function CollectionView({ collectionKey }) {
                   <button className="min-w-0 flex-1 text-left" onClick={() => setEditing(row)}>
                     <div className="flex items-center gap-2">
                       <p className="truncate font-medium">{display(row[config.titleField])}</p>
-                      {row.is_sample && <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400">Sample</Badge>}
+                      {row.is_sample && (
+                        <Badge
+                          variant="outline"
+                          className="border-amber-500/50 text-amber-600 dark:text-amber-400"
+                        >
+                          Sample
+                        </Badge>
+                      )}
                       {!row.published && <Badge variant="secondary">Draft</Badge>}
                     </div>
-                    <p className="truncate text-sm text-muted-foreground">{display(row[config.subtitleField])}{collectionKey === "stats" && row.suffix}</p>
+                    <p className="truncate text-sm text-muted-foreground">
+                      {display(row[config.subtitleField])}
+                      {collectionKey === "stats" && row.suffix}
+                    </p>
                   </button>
 
                   <div className="flex items-center gap-1">
                     <label className="mr-2 flex items-center gap-2 text-xs text-muted-foreground">
-                      <Switch checked={row.published} onCheckedChange={(v) => togglePublished(row, v)} aria-label="Published" />
+                      <Switch
+                        checked={row.published}
+                        onCheckedChange={(v) => togglePublished(row, v)}
+                        aria-label="Published"
+                      />
                       Live
                     </label>
-                    <Button variant="ghost" size="icon" aria-label="Move up" disabled={!!query || index === 0} onClick={() => move(index, -1)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Move up"
+                      disabled={!!query || index === 0}
+                      onClick={() => move(index, -1)}
+                    >
                       <ArrowUp className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" aria-label="Move down" disabled={!!query || index === rows.length - 1} onClick={() => move(index, 1)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Move down"
+                      disabled={!!query || index === rows.length - 1}
+                      onClick={() => move(index, 1)}
+                    >
                       <ArrowDown className="size-4" />
                     </Button>
                     <Button variant="ghost" size="icon" aria-label="Edit" onClick={() => setEditing(row)}>
                       <Pencil className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" aria-label="Delete" onClick={() => setDeleting(row)} className="hover:text-destructive">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Delete"
+                      onClick={() => setDeleting(row)}
+                      className="hover:text-destructive"
+                    >
                       <Trash2 className="size-4" />
                     </Button>
                   </div>
@@ -206,7 +259,9 @@ export function CollectionView({ collectionKey }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={confirmDelete}>Delete</AlertDialogAction>
+            <AlertDialogAction variant="destructive" onClick={confirmDelete}>
+              Delete
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

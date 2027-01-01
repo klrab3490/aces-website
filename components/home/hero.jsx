@@ -17,7 +17,7 @@ export function Hero() {
 
   return (
     <section className="relative isolate -mx-4 overflow-hidden px-4 pt-20 pb-24 sm:-mx-6 sm:px-6 sm:pt-28 lg:-mx-8 lg:px-8">
-      <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" />
+      <div className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" />
       <motion.div
         aria-hidden
         className="absolute top-[-10rem] left-1/2 -z-10 size-[36rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl"
@@ -44,10 +44,21 @@ export function Hero() {
           Sahrdaya College of Engineering &amp; Technology, Kodakara
         </motion.p>
         <motion.div {...rise(0.3)} className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button size="lg" className="h-11 px-5 text-sm" render={<Link href="/event" />} nativeButton={false}>
+          <Button
+            size="lg"
+            className="h-11 px-5 text-sm"
+            render={<Link href="/event" />}
+            nativeButton={false}
+          >
             Explore events <ArrowRight data-icon="inline-end" />
           </Button>
-          <Button size="lg" variant="outline" className="h-11 px-5 text-sm" render={<Link href="/studymaterial" />} nativeButton={false}>
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-11 px-5 text-sm"
+            render={<Link href="/studymaterial" />}
+            nativeButton={false}
+          >
             <BookOpen data-icon="inline-start" /> Study materials
           </Button>
         </motion.div>

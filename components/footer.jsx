@@ -27,8 +27,8 @@ export default function Footer() {
             <span className="font-heading text-lg font-bold tracking-[0.2em]">ACES</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-            Association of the Department of Computer Science and Engineering, Sahrdaya College of
-            Engineering &amp; Technology, Kodakara.
+            Association of the Department of Computer Science and Engineering, Sahrdaya College of Engineering
+            &amp; Technology, Kodakara.
           </p>
           <div className="mt-5 flex gap-2">
             {socials.map(({ href, label, icon: Icon }) => (
@@ -65,7 +65,12 @@ export default function Footer() {
             {contributors.map(({ name, href }) => (
               <li key={name}>
                 {href ? (
-                  <a href={href} target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground">
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                  >
                     {name}
                   </a>
                 ) : (

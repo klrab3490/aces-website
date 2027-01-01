@@ -54,7 +54,15 @@ export function Login() {
           <form onSubmit={sendCode} className="mt-6 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@sahrdaya.ac.in" />
+              <Input
+                id="email"
+                type="email"
+                required
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@sahrdaya.ac.in"
+              />
             </div>
             <Button type="submit" className="h-10 w-full" disabled={busy}>
               {busy ? <Loader2 className="animate-spin" /> : <Mail data-icon="inline-start" />} Send code

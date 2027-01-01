@@ -6,25 +6,36 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/lib/supabase";
 
+const fetchEditors = () => supabase.from("editors").select("*").order("added_at");
+
 export function EditorsView({ currentEmail }) {
   const [editors, setEditors] = useState([]);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("editor");
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase.from("editors").select("*").order("added_at");
+    const { data, error } = await fetchEditors();
     if (error) toast.error(error.message);
     else setEditors(data);
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let current = true;
+    fetchEditors().then(({ data, error }) => {
+      if (!current) return;
+      if (error) toast.error(error.message);
+      else setEditors(data);
+    });
+    return () => {
+      current = false;
+    };
+  }, []);
 
   async function add(e) {
     e.preventDefault();
     const { error } = await supabase.from("editors").insert({ email: email.trim().toLowerCase(), role });
-    if (error) return toast.error(error.code === "23505" ? "That email is already an editor." : error.message);
+    if (error)
+      return toast.error(error.code === "23505" ? "That email is already an editor." : error.message);
     toast.success(`${email} can now sign in to ACES Manager.`);
     setEmail("");
     load();
@@ -51,7 +62,13 @@ export function EditorsView({ currentEmail }) {
       </p>
 
       <form onSubmit={add} className="mt-6 flex gap-2">
-        <Input type="email" required placeholder="name@sahrdaya.ac.in" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Input
+          type="email"
+          required
+          placeholder="name@sahrdaya.ac.in"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
@@ -77,7 +94,9 @@ export function EditorsView({ currentEmail }) {
                 <p className="truncate text-sm font-medium">
                   {ed.email} {self && <Badge variant="secondary">You</Badge>}
                 </p>
-                <p className="text-xs text-muted-foreground">Added {new Date(ed.added_at).toLocaleDateString()}</p>
+                <p className="text-xs text-muted-foreground">
+                  Added {new Date(ed.added_at).toLocaleDateString()}
+                </p>
               </div>
               <select
                 value={ed.role}
@@ -88,7 +107,13 @@ export function EditorsView({ currentEmail }) {
                 <option value="editor">Editor</option>
                 <option value="admin">Admin</option>
               </select>
-              <Button variant="ghost" size="icon" disabled={self} aria-label={`Remove ${ed.email}`} onClick={() => remove(ed.email)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={self}
+                aria-label={`Remove ${ed.email}`}
+                onClick={() => remove(ed.email)}
+              >
                 <Trash2 className="size-4" />
               </Button>
             </li>

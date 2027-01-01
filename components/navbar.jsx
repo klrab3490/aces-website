@@ -12,7 +12,6 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/lib/nav";
 
-
 const isActive = (pathname, href) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -44,7 +43,7 @@ export default function Navbar() {
                   href={href}
                   className={cn(
                     "relative z-10 block rounded-full px-3.5 py-1.5 text-sm transition-colors",
-                    active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                    active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {label}
@@ -64,7 +63,9 @@ export default function Navbar() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />}>
+            <SheetTrigger
+              render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />}
+            >
               <Menu className="size-5" />
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
@@ -81,7 +82,7 @@ export default function Navbar() {
                         "block rounded-lg px-3 py-2.5 text-base transition-colors",
                         isActive(pathname, href)
                           ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground",
                       )}
                     >
                       {label}

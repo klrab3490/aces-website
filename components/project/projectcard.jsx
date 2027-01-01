@@ -38,7 +38,9 @@ export default function ProjectCard({ projects: allProjects, limit }) {
               {p.tags && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {p.tags.map((t) => (
-                    <Badge key={t} variant="secondary">{t}</Badge>
+                    <Badge key={t} variant="secondary">
+                      {t}
+                    </Badge>
                   ))}
                 </div>
               )}
@@ -46,7 +48,12 @@ export default function ProjectCard({ projects: allProjects, limit }) {
               {(p.github || p.website || p.app) && (
                 <div className="mt-6 flex flex-wrap gap-2">
                   {p.github && (
-                    <Button variant="outline" size="sm" render={<a href={p.github} {...external} />} nativeButton={false}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      render={<a href={p.github} {...external} />}
+                      nativeButton={false}
+                    >
                       <FaGithub data-icon="inline-start" /> Code
                     </Button>
                   )}
@@ -56,7 +63,12 @@ export default function ProjectCard({ projects: allProjects, limit }) {
                     </Button>
                   )}
                   {p.app && (
-                    <Button size="sm" variant="secondary" render={<a href={p.app} {...external} />} nativeButton={false}>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      render={<a href={p.app} {...external} />}
+                      nativeButton={false}
+                    >
                       <Download data-icon="inline-start" /> App
                     </Button>
                   )}

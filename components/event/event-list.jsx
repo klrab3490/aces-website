@@ -30,7 +30,12 @@ export function EventList({ events }) {
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <GeneratedCover seed={e.slug} icon={categoryIcon[e.category]} label={e.category} className="size-full" />
+                <GeneratedCover
+                  seed={e.slug}
+                  icon={categoryIcon[e.category]}
+                  label={e.category}
+                  className="size-full"
+                />
               )}
               <Badge className="absolute top-3 left-3 shadow-sm">{e.category}</Badge>
             </div>

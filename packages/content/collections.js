@@ -6,8 +6,19 @@
 // Field types: text, textarea, number, date, url, image, tags, icon, links, select
 
 export const ICONS = [
-  "Award", "Bot", "Briefcase", "Brush", "Camera", "Code2", "FileText", "GitMerge",
-  "GraduationCap", "ScanFace", "ShieldCheck", "Smartphone", "Trophy",
+  "Award",
+  "Bot",
+  "Briefcase",
+  "Brush",
+  "Camera",
+  "Code2",
+  "FileText",
+  "GitMerge",
+  "GraduationCap",
+  "ScanFace",
+  "ShieldCheck",
+  "Smartphone",
+  "Trophy",
 ];
 
 export const LINK_KEYS = ["email", "linkedin", "instagram", "github", "twitter", "facebook", "website"];
@@ -22,7 +33,12 @@ export const collections = {
     fields: [
       { name: "title", label: "Title", type: "text", required: true },
       { name: "slug", label: "Slug", type: "text", required: true, help: "Lowercase, dashes, unique." },
-      { name: "category", label: "Category", type: "select", options: ["Competition", "Sports", "Talk", "Workshop", "Fest", "Visit", "Event"] },
+      {
+        name: "category",
+        label: "Category",
+        type: "select",
+        options: ["Competition", "Sports", "Talk", "Workshop", "Fest", "Visit", "Event"],
+      },
       { name: "date_label", label: "Date shown on site", type: "text", help: 'e.g. "21–23 Oct 2023"' },
       { name: "event_date", label: "Date (for sorting)", type: "date" },
       { name: "description", label: "Description", type: "textarea" },
@@ -115,4 +131,12 @@ export const collections = {
   },
 };
 
-export const collectionOrder = ["events", "projects", "team_members", "faculty", "clubs", "achievements", "stats"];
+export const collectionOrder = [
+  "events",
+  "projects",
+  "team_members",
+  "faculty",
+  "clubs",
+  "achievements",
+  "stats",
+];

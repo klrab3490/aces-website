@@ -31,12 +31,12 @@
 
 ## Tech stack
 
-| Part | Built with |
-| --- | --- |
-| Website | [Next.js](https://nextjs.org) 16 (App Router), React 19, [Tailwind CSS](https://tailwindcss.com) 4, [shadcn/ui](https://ui.shadcn.com), [Motion](https://motion.dev), Swiper |
-| Desktop app | [Tauri](https://tauri.app) 2, Vite, React, shadcn/ui |
-| Content & auth | [Supabase](https://supabase.com) (Postgres with Row Level Security, Auth, Storage) |
-| Hosting | [Vercel](https://vercel.com) |
+| Part           | Built with                                                                                                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website        | [Next.js](https://nextjs.org) 16 (App Router), React 19, [Tailwind CSS](https://tailwindcss.com) 4, [shadcn/ui](https://ui.shadcn.com), [Motion](https://motion.dev), Swiper |
+| Desktop app    | [Tauri](https://tauri.app) 2, Vite, React, shadcn/ui                                                                                                                         |
+| Content & auth | [Supabase](https://supabase.com) (Postgres with Row Level Security, Auth, Storage)                                                                                           |
+| Hosting        | [Vercel](https://vercel.com)                                                                                                                                                 |
 
 ## Project structure
 
@@ -84,14 +84,17 @@ Sign-in codes sent by the local stack appear in Mailpit at http://127.0.0.1:5432
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Run the website in development |
-| `pnpm build` | Production build of the website (this is the main check) |
-| `pnpm start` | Serve the production build |
-| `pnpm desktop` | Run ACES Manager with hot reload |
-| `pnpm --filter desktop tauri build` | Build the desktop app installer |
-| `pnpm seed` | Copy `data/*.js` into Supabase (`--reset`, `--admin <email>`) |
+| Command                             | What it does                                                  |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `pnpm dev`                          | Run the website in development                                |
+| `pnpm build`                        | Production build of the website                               |
+| `pnpm start`                        | Serve the production build                                    |
+| `pnpm lint`                         | Lint with ESLint (`pnpm lint:fix` to fix)                     |
+| `pnpm format`                       | Format with Prettier (`pnpm format:check` to verify)          |
+| `pnpm check`                        | Lint, format check and both builds, as CI runs them           |
+| `pnpm desktop`                      | Run ACES Manager with hot reload                              |
+| `pnpm --filter desktop tauri build` | Build the desktop app installer                               |
+| `pnpm seed`                         | Copy `data/*.js` into Supabase (`--reset`, `--admin <email>`) |
 
 ## How content works
 

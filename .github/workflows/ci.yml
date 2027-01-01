@@ -14,17 +14,21 @@ concurrency:
 
 jobs:
   build:
-    name: Build website and desktop UI
+    name: Lint, format and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6          # version comes from package.json "packageManager"
+      - uses: pnpm/action-setup@v6 # version comes from package.json "packageManager"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Check formatting
+        run: pnpm format:check
       - name: Build website (uses data/ fallback, no secrets needed)
         run: pnpm build
       - name: Build desktop app frontend
-        run: pnpm --filter desktop build
+        run: pnpm build:desktop
