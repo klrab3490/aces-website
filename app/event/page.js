@@ -1,3 +1,5 @@
+import { eventsJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import Gallery from "@/components/event/highlight/gallery";
 import { EventList } from "@/components/event/event-list";
 import { PageHeader, SectionHeading } from "@/components/page-header";
@@ -5,16 +7,19 @@ import { Reveal } from "@/components/motion/reveal";
 
 import { getEvents } from "@/lib/content";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Events",
-  description: "Event highlights and past events organised by ACES.",
-};
+  description:
+    "Workshops, talks, competitions, sports and celebrations organised by ACES, the CSE association of Sahrdaya College of Engineering & Technology.",
+  path: "/event",
+});
 
 export default async function EventsPage() {
   const events = await getEvents();
 
   return (
     <>
+      <JsonLd data={eventsJsonLd(events)} />
       <PageHeader
         eyebrow="Events"
         title="Learn, build and compete together"

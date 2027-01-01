@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import TeamCard from "@/components/team/teamcard";
 import { PageHeader } from "@/components/page-header";
 
 import { getTeam } from "@/lib/content";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Team",
-  description: "The student team behind ACES.",
-};
+  description:
+    "Meet the student team that runs ACES, the CSE association of Sahrdaya College of Engineering & Technology.",
+  path: "/team",
+});
 
 export default async function TeamPage() {
   const team = await getTeam();

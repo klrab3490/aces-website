@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import FacultyCard from "@/components/faculty/facultycard";
 import { PageHeader } from "@/components/page-header";
 
 import { getFaculty } from "@/lib/content";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Faculty",
-  description: "Faculty and staff of the Department of Computer Science and Engineering.",
-};
+  description:
+    "Faculty and staff of the Department of Computer Science and Engineering, Sahrdaya College of Engineering & Technology, Kodakara.",
+  path: "/faculty",
+});
 
 export default async function FacultyPage() {
   const faculty = await getFaculty();

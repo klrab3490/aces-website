@@ -41,6 +41,14 @@ There is no test suite. Linting is ESLint 9 flat config (`eslint.config.mjs`: `e
   - Each semester page lists its course links by hand. Adding a course means creating its page directory and also adding the link to the semester page.
   - Course pages contain one block per module, with the syllabus bullets and a Google Drive `/preview` iframe. Many course and `Notes/page.js` pages are still placeholder stubs.
 
+## SEO
+
+- Site facts (name, URL, description, social links) live in `lib/site.js`; `NEXT_PUBLIC_SITE_URL` overrides the default `https://aces-web.vercel.app`. The root layout sets `metadataBase`, Open Graph and Twitter defaults.
+- Pages export metadata through helpers in `lib/seo.js`: `pageMetadata({ title, description, path })` for top-level pages and `studyMetadata({ semester, kind, code, name, stub })` for study material. Page-level `openGraph`/`twitter` objects replace the layout's instead of merging, so always go through `pageMetadata`, which repeats the shared image and card type.
+- Study pages that are still placeholders carry `stub: true`: they render `noindex` and `app/sitemap.js` skips them (it scans `app/**/page.js` for that text). Remove the flag when a page gets real content.
+- Generated routes: `app/sitemap.js`, `app/robots.js`, `app/manifest.js`, `app/opengraph-image.js` (the social preview card, built with `next/og`), plus `app/icon.png` and `app/apple-icon.png`.
+- Structured data goes through `components/json-ld.jsx`: the home page has the organisation and website (`organizationJsonLd`), the events page lists dated events (`eventsJsonLd`).
+
 ## Content and the CMS
 
 This repo is a pnpm workspace: the website at the root, `apps/desktop` (the ACES Manager desktop app, Tauri 2 + Vite + React + shadcn), and `packages/content` (the shared content model and seed script).

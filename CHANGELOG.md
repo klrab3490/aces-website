@@ -12,6 +12,7 @@ Notable changes to this project. The format is based on [Keep a Changelog](https
 - `data/` content folder with sample entries, and KTU Lab Work among the projects.
 - ESLint (Next.js rules) and Prettier, with `pnpm lint`, `pnpm format` and `pnpm check`; CI runs all three plus both builds.
 - Farewell 2026 event and the 2026 Arts & Sports overall championship, from the official Instagram.
+- SEO: sitemap, robots.txt, canonical URLs, Open Graph and Twitter previews with a generated share image, structured data for the organisation and events, a web app manifest and icons, and descriptive titles for every study-material page (placeholder pages are kept out of search results).
 - Open-source project files: license, contributing guide, code of conduct, security policy, issue and PR
   templates, CI and Dependabot.
 

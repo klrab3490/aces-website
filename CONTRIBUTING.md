@@ -72,7 +72,9 @@ needs Row Level Security. Never commit keys; `.env.local` is ignored by git.
 
 Each course page under `app/studymaterial/S<n>/Notes/<CODE>/page.js` has one block per module:
 the syllabus points and a Google Drive `/preview` iframe. Copy an existing complete page (for
-example `S3/Notes/CST201`) as a starting point, and add the link to the semester page. Only share
+example `S3/Notes/CST201`) as a starting point, and add the link to the semester page. Each page
+exports its title and description with `studyMetadata(...)` from `lib/seo.js`; when you fill in a
+placeholder page, remove its `stub: true` so it appears in search results and the sitemap. Only share
 material you have the right to share.
 
 ## Questions
