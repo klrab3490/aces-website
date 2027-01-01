@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/json-ld";
+import { organizationJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { CalendarDays, GraduationCap, Lightbulb, Users } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -14,7 +17,8 @@ import AchievementCard from "@/components/achievementcard/achievement";
 import { getAchievements, getClubs, getEvents, getProjects, getStats } from "@/lib/content";
 
 export const metadata = {
-  title: { absolute: "ACES · CSE Association, Sahrdaya College" },
+  title: { absolute: site.title },
+  alternates: { canonical: "/" },
 };
 
 const pillars = [
@@ -47,6 +51,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={organizationJsonLd()} />
       <Hero />
 
       <Reveal className="-mt-8">

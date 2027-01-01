@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import Widget from "@/components/studymaterial/widget";
 import { PageHeader } from "@/components/page-header";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Study Materials",
-  description: "KTU notes, previous year question papers and lab programs for every CSE semester.",
-};
+  description:
+    "Free KTU notes and previous year question papers for every B.Tech Computer Science and Engineering semester, shared by ACES, Sahrdaya College.",
+  path: "/studymaterial",
+});
 
 export default function StudyMaterialPage() {
   return (

@@ -1,3 +1,5 @@
+import { sharedOpenGraph, sharedTwitter } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -8,12 +10,34 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata = {
-  title: {
-    default: "ACES · CSE Association, Sahrdaya College",
-    template: "%s · ACES",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s · ACES" },
+  description: site.description,
+  applicationName: site.name,
+  keywords: site.keywords,
+  authors: [{ name: "ACES, Sahrdaya College", url: site.url }],
+  creator: "ACES",
+  category: "education",
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...sharedOpenGraph,
+    title: site.title,
+    description: site.description,
+    url: "/",
   },
-  description:
-    "ACES is the official association of the Department of Computer Science and Engineering, Sahrdaya College of Engineering & Technology, Kodakara.",
+  twitter: { ...sharedTwitter, title: site.title, description: site.description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b14" },
+  ],
 };
 
 export default function RootLayout({ children }) {
