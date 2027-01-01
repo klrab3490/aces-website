@@ -18,15 +18,31 @@ export const metadata = {
 };
 
 const pillars = [
-  { icon: Lightbulb, title: "Technical growth", text: "Workshops, seminars and competitions on the latest technologies." },
-  { icon: GraduationCap, title: "Industry exposure", text: "Industrial visits and talks that connect classrooms to careers." },
+  {
+    icon: Lightbulb,
+    title: "Technical growth",
+    text: "Workshops, seminars and competitions on the latest technologies.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Industry exposure",
+    text: "Industrial visits and talks that connect classrooms to careers.",
+  },
   { icon: Users, title: "Soft skills", text: "Events that build confidence, teamwork and leadership." },
-  { icon: CalendarDays, title: "Community", text: "Technical, cultural and social-welfare activities all year round." },
+  {
+    icon: CalendarDays,
+    title: "Community",
+    text: "Technical, cultural and social-welfare activities all year round.",
+  },
 ];
 
 export default async function Home() {
   const [stats, events, clubs, achievements, projects] = await Promise.all([
-    getStats(), getEvents(), getClubs(), getAchievements(), getProjects(),
+    getStats(),
+    getEvents(),
+    getClubs(),
+    getAchievements(),
+    getProjects(),
   ]);
 
   return (
@@ -45,9 +61,9 @@ export default async function Home() {
               <p className="text-lg leading-relaxed text-muted-foreground">
                 ACES is the official association of the Department of Computer Science and Engineering,
                 Sahrdaya College of Engineering and Technology, Kodakara. It gives students a platform to
-                showcase their talents and develop their technical skills through technical and
-                non-technical events, workshops, seminars and industrial visits, along with activities
-                that build soft skills and give back to society.
+                showcase their talents and develop their technical skills through technical and non-technical
+                events, workshops, seminars and industrial visits, along with activities that build soft
+                skills and give back to society.
               </p>
             </Reveal>
           </div>
@@ -73,7 +89,11 @@ export default async function Home() {
       </section>
 
       <section className="py-16">
-        <SectionHeading eyebrow="Groups" title="Clubs & cells" description="Find your people. Each club runs its own sessions, projects and events." />
+        <SectionHeading
+          eyebrow="Groups"
+          title="Clubs & cells"
+          description="Find your people. Each club runs its own sessions, projects and events."
+        />
         <LogoCard clubs={clubs} />
       </section>
 

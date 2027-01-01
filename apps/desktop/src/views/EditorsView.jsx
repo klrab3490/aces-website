@@ -34,7 +34,8 @@ export function EditorsView({ currentEmail }) {
   async function add(e) {
     e.preventDefault();
     const { error } = await supabase.from("editors").insert({ email: email.trim().toLowerCase(), role });
-    if (error) return toast.error(error.code === "23505" ? "That email is already an editor." : error.message);
+    if (error)
+      return toast.error(error.code === "23505" ? "That email is already an editor." : error.message);
     toast.success(`${email} can now sign in to ACES Manager.`);
     setEmail("");
     load();
@@ -61,7 +62,13 @@ export function EditorsView({ currentEmail }) {
       </p>
 
       <form onSubmit={add} className="mt-6 flex gap-2">
-        <Input type="email" required placeholder="name@sahrdaya.ac.in" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Input
+          type="email"
+          required
+          placeholder="name@sahrdaya.ac.in"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
@@ -87,7 +94,9 @@ export function EditorsView({ currentEmail }) {
                 <p className="truncate text-sm font-medium">
                   {ed.email} {self && <Badge variant="secondary">You</Badge>}
                 </p>
-                <p className="text-xs text-muted-foreground">Added {new Date(ed.added_at).toLocaleDateString()}</p>
+                <p className="text-xs text-muted-foreground">
+                  Added {new Date(ed.added_at).toLocaleDateString()}
+                </p>
               </div>
               <select
                 value={ed.role}
@@ -98,7 +107,13 @@ export function EditorsView({ currentEmail }) {
                 <option value="editor">Editor</option>
                 <option value="admin">Admin</option>
               </select>
-              <Button variant="ghost" size="icon" disabled={self} aria-label={`Remove ${ed.email}`} onClick={() => remove(ed.email)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={self}
+                aria-label={`Remove ${ed.email}`}
+                onClick={() => remove(ed.email)}
+              >
                 <Trash2 className="size-4" />
               </Button>
             </li>

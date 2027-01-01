@@ -30,7 +30,11 @@ registerHooks({
   },
   load(url, context, next) {
     if (IMAGE.test(url)) {
-      return { format: "module", source: `export default ${JSON.stringify(fileURLToPath(url))};`, shortCircuit: true };
+      return {
+        format: "module",
+        source: `export default ${JSON.stringify(fileURLToPath(url))};`,
+        shortCircuit: true,
+      };
     }
     return next(url, context);
   },
@@ -66,27 +70,89 @@ async function upload(filePath) {
 }
 
 const LINKS = ["email", "linkedin", "instagram", "github", "twitter", "facebook", "website"];
-const links = (o) => Object.fromEntries(LINKS.filter((k) => typeof o[k] === "string" && o[k].trim()).map((k) => [k, o[k].trim()]));
+const links = (o) =>
+  Object.fromEntries(
+    LINKS.filter((k) => typeof o[k] === "string" && o[k].trim()).map((k) => [k, o[k].trim()]),
+  );
 const base = (o, i) => ({ sort_order: i, published: true, is_sample: Boolean(o.sample) });
 
 const plan = [
-  ["events", "events", async (e, i) => ({
-    ...base(e, i), slug: e.slug, title: e.title, category: e.category ?? "Event", date_label: e.dateLabel ?? "",
-    event_date: e.date ?? null, description: e.description ?? "", image_url: await upload(e.image), register_url: e.register ?? null,
-  })],
-  ["projects", "projects", async (p, i) => ({
-    ...base(p, i), slug: p.id, name: p.name, description: p.description ?? "", tags: p.tags ?? [], icon: p.icon ?? null,
-    image_url: await upload(p.image), github_url: p.github ?? null, website_url: p.website ?? null, app_url: p.app ?? null,
-  })],
-  ["team", "team_members", async (m, i) => ({
-    ...base(m, i), name: m.name.trim(), role: m.role ?? "", year: m.year ?? "", image_url: await upload(m.image), links: links(m),
-  })],
-  ["faculty", "faculty", async (f, i) => ({
-    ...base(f, i), name: f.name.trim(), position: f.position ?? "", note: f.doing ?? "", image_url: await upload(f.img || null), links: links(f),
-  })],
-  ["clubs", "clubs", async (c, i) => ({ ...base(c, i), name: c.name, icon: c.icon ?? null, description: c.description ?? "" })],
-  ["achievements", "achievements", async (a, i) => ({ ...base(a, i), title: a.title, detail: a.detail ?? "", icon: a.icon ?? null, year: a.year ?? "" })],
-  ["stats", "stats", async (s, i) => ({ ...base(s, i), label: s.label, value: s.value, suffix: s.suffix ?? "" })],
+  [
+    "events",
+    "events",
+    async (e, i) => ({
+      ...base(e, i),
+      slug: e.slug,
+      title: e.title,
+      category: e.category ?? "Event",
+      date_label: e.dateLabel ?? "",
+      event_date: e.date ?? null,
+      description: e.description ?? "",
+      image_url: await upload(e.image),
+      register_url: e.register ?? null,
+    }),
+  ],
+  [
+    "projects",
+    "projects",
+    async (p, i) => ({
+      ...base(p, i),
+      slug: p.id,
+      name: p.name,
+      description: p.description ?? "",
+      tags: p.tags ?? [],
+      icon: p.icon ?? null,
+      image_url: await upload(p.image),
+      github_url: p.github ?? null,
+      website_url: p.website ?? null,
+      app_url: p.app ?? null,
+    }),
+  ],
+  [
+    "team",
+    "team_members",
+    async (m, i) => ({
+      ...base(m, i),
+      name: m.name.trim(),
+      role: m.role ?? "",
+      year: m.year ?? "",
+      image_url: await upload(m.image),
+      links: links(m),
+    }),
+  ],
+  [
+    "faculty",
+    "faculty",
+    async (f, i) => ({
+      ...base(f, i),
+      name: f.name.trim(),
+      position: f.position ?? "",
+      note: f.doing ?? "",
+      image_url: await upload(f.img || null),
+      links: links(f),
+    }),
+  ],
+  [
+    "clubs",
+    "clubs",
+    async (c, i) => ({ ...base(c, i), name: c.name, icon: c.icon ?? null, description: c.description ?? "" }),
+  ],
+  [
+    "achievements",
+    "achievements",
+    async (a, i) => ({
+      ...base(a, i),
+      title: a.title,
+      detail: a.detail ?? "",
+      icon: a.icon ?? null,
+      year: a.year ?? "",
+    }),
+  ],
+  [
+    "stats",
+    "stats",
+    async (s, i) => ({ ...base(s, i), label: s.label, value: s.value, suffix: s.suffix ?? "" }),
+  ],
 ];
 
 for (const [file, table, toRow] of plan) {

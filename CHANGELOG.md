@@ -5,6 +5,7 @@ Notable changes to this project. The format is based on [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+
 - ACES Manager desktop app (Tauri) for editing site content, with email-code sign-in for allow-listed editors.
 - Supabase backend: content tables with Row Level Security, an editors allow-list, and image storage.
 - The website reads content from Supabase and refreshes within a minute of an edit, falling back to `data/`.
@@ -13,16 +14,19 @@ Notable changes to this project. The format is based on [Keep a Changelog](https
   templates, CI and Dependabot.
 
 ### Known limitations
+
 - The live site serves the fallback content in `data/` until the Supabase environment variables are set in Vercel.
 
 ## [0.2.0] - 2027-01-01
 
 ### Changed
+
 - Redesigned the site with shadcn/ui, Motion and a new theme based on the ACES brand colours.
 - Upgraded to Next.js 16, React 19 and Tailwind CSS 4, and switched to pnpm.
 - Dark mode now follows the system setting and is remembered between visits.
 
 ### Removed
+
 - Unused dependencies (Material Tailwind, Framer Motion, cross-env, css-loader, webpack).
 
 ## [0.1.0] - 2023-10-05

@@ -13,8 +13,13 @@ const selectClass =
   "h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30";
 
 const linkLabels = {
-  email: "Email (mailto:…)", linkedin: "LinkedIn", instagram: "Instagram", github: "GitHub",
-  twitter: "X / Twitter", facebook: "Facebook", website: "Website",
+  email: "Email (mailto:…)",
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  github: "GitHub",
+  twitter: "X / Twitter",
+  facebook: "Facebook",
+  website: "Website",
 };
 
 export function Field({ field, value, onChange, folder }) {
@@ -23,15 +28,34 @@ export function Field({ field, value, onChange, folder }) {
     case "textarea":
       return <Textarea id={id} rows={4} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />;
     case "number":
-      return <Input id={id} type="number" value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />;
+      return (
+        <Input id={id} type="number" value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />
+      );
     case "date":
-      return <Input id={id} type="date" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} />;
+      return (
+        <Input id={id} type="date" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} />
+      );
     case "url":
-      return <Input id={id} type="url" placeholder="https://" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} />;
+      return (
+        <Input
+          id={id}
+          type="url"
+          placeholder="https://"
+          value={value ?? ""}
+          onChange={(e) => onChange(e.target.value || null)}
+        />
+      );
     case "select":
       return (
-        <select id={id} className={selectClass} value={value ?? field.options[0]} onChange={(e) => onChange(e.target.value)}>
-          {field.options.map((o) => <option key={o}>{o}</option>)}
+        <select
+          id={id}
+          className={selectClass}
+          value={value ?? field.options[0]}
+          onChange={(e) => onChange(e.target.value)}
+        >
+          {field.options.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
         </select>
       );
     case "icon":
@@ -53,7 +77,10 @@ function IconPicker({ value, onChange }) {
       <button
         type="button"
         onClick={() => onChange(null)}
-        className={cn("h-9 rounded-lg border px-3 text-xs", !value && "border-primary bg-primary/10 text-primary")}
+        className={cn(
+          "h-9 rounded-lg border px-3 text-xs",
+          !value && "border-primary bg-primary/10 text-primary",
+        )}
       >
         None
       </button>
@@ -67,7 +94,7 @@ function IconPicker({ value, onChange }) {
             onClick={() => onChange(name)}
             className={cn(
               "grid size-9 place-items-center rounded-lg border transition-colors hover:bg-muted",
-              value === name && "border-primary bg-primary/10 text-primary"
+              value === name && "border-primary bg-primary/10 text-primary",
             )}
           >
             <Icon className="size-4" />
@@ -90,7 +117,11 @@ function TagsInput({ value, onChange }) {
       {value.map((t) => (
         <span key={t} className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs">
           {t}
-          <button type="button" aria-label={`Remove ${t}`} onClick={() => onChange(value.filter((x) => x !== t))}>
+          <button
+            type="button"
+            aria-label={`Remove ${t}`}
+            onClick={() => onChange(value.filter((x) => x !== t))}
+          >
             <X className="size-3" />
           </button>
         </span>
@@ -170,7 +201,13 @@ function ImageInput({ value, onChange, folder }) {
       </div>
       <div className="space-y-2">
         <div className="flex gap-2">
-          <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={busy}
+            onClick={() => input.current?.click()}
+          >
             {value ? "Replace" : "Upload"}
           </Button>
           {value && (
@@ -179,8 +216,16 @@ function ImageInput({ value, onChange, folder }) {
             </Button>
           )}
         </div>
-        <p className="text-xs text-muted-foreground">PNG, JPG or WebP up to 5 MB. You can also drop a file here.</p>
-        <input ref={input} type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden onChange={(e) => pick(e.target.files?.[0])} />
+        <p className="text-xs text-muted-foreground">
+          PNG, JPG or WebP up to 5 MB. You can also drop a file here.
+        </p>
+        <input
+          ref={input}
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
+          hidden
+          onChange={(e) => pick(e.target.files?.[0])}
+        />
       </div>
     </div>
   );

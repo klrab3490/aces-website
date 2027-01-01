@@ -45,10 +45,10 @@ editors would never get a code.
 In the Supabase dashboard: **Authentication → Emails → SMTP Settings**, enable custom SMTP and enter
 the provider's details. Any SMTP provider works, for example:
 
-| Provider | Host | Port | Username | Password |
-| --- | --- | --- | --- | --- |
-| Gmail (fine for a few editors) | `smtp.gmail.com` | 465 | the Gmail address | a Google [app password](https://myaccount.google.com/apppasswords) |
-| Resend (needs a domain) | `smtp.resend.com` | 465 | `resend` | a Resend API key |
+| Provider                       | Host              | Port | Username          | Password                                                           |
+| ------------------------------ | ----------------- | ---- | ----------------- | ------------------------------------------------------------------ |
+| Gmail (fine for a few editors) | `smtp.gmail.com`  | 465  | the Gmail address | a Google [app password](https://myaccount.google.com/apppasswords) |
+| Resend (needs a domain)        | `smtp.resend.com` | 465  | `resend`          | a Resend API key                                                   |
 
 ### 2. Push the auth config
 

@@ -13,7 +13,11 @@ export default async function TeamPage() {
 
   return (
     <>
-      <PageHeader eyebrow="People" title="Meet the team" description="The students who run ACES events, clubs and this website." />
+      <PageHeader
+        eyebrow="People"
+        title="Meet the team"
+        description="The students who run ACES events, clubs and this website."
+      />
       <TeamCard team={team} />
     </>
   );

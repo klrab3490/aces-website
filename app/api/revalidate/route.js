@@ -9,7 +9,12 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 // The Tauri webview's origin differs by platform.
-const allowedOrigins = new Set(["tauri://localhost", "http://tauri.localhost", "http://localhost:1420", "http://127.0.0.1:1420"]);
+const allowedOrigins = new Set([
+  "tauri://localhost",
+  "http://tauri.localhost",
+  "http://localhost:1420",
+  "http://127.0.0.1:1420",
+]);
 
 function cors(req) {
   const origin = req.headers.get("origin");

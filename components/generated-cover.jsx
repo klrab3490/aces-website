@@ -22,7 +22,7 @@ export function GeneratedCover({ seed, icon, label, className }) {
           oklch(0.35 0.12 ${hue})`,
       }}
     >
-      <div className="bg-grid absolute inset-0 opacity-40 [--foreground:white]" />
+      <div className="absolute inset-0 bg-grid opacity-40 [--foreground:white]" />
       <div className="relative flex flex-col items-center gap-2 text-white">
         <span className="grid size-14 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
           <DynamicIcon name={icon} className="size-7" />

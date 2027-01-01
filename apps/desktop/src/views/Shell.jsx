@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
 import {
-  Award, BarChart3, CalendarDays, ExternalLink, FolderGit2, GraduationCap, LogOut, Shapes, ShieldCheck, Users,
+  Award,
+  BarChart3,
+  CalendarDays,
+  ExternalLink,
+  FolderGit2,
+  GraduationCap,
+  LogOut,
+  Shapes,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 import { collectionOrder, collections } from "@aces/content";
 import { Button } from "@/components/ui/button";
@@ -42,7 +51,9 @@ export function Shell({ session }) {
       <div className="grid h-full place-items-center p-8 text-center">
         <div className="space-y-3">
           <p className="font-semibold">{email} is no longer an editor.</p>
-          <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button>
+          <Button variant="outline" onClick={() => supabase.auth.signOut()}>
+            Sign out
+          </Button>
         </div>
       </div>
     );
@@ -73,7 +84,11 @@ export function Shell({ session }) {
           {role === "admin" && (
             <>
               <p className="px-2 pt-5 pb-1.5 text-xs font-medium text-muted-foreground">Access</p>
-              <NavButton active={active === "editors"} onClick={() => setActive("editors")} icon={ShieldCheck}>
+              <NavButton
+                active={active === "editors"}
+                onClick={() => setActive("editors")}
+                icon={ShieldCheck}
+              >
                 Editors
               </NavButton>
             </>
@@ -82,7 +97,12 @@ export function Shell({ session }) {
 
         <div className="space-y-2 border-t p-3">
           {SITE_URL && (
-            <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => openExternal(SITE_URL)}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start"
+              onClick={() => openExternal(SITE_URL)}
+            >
               <ExternalLink data-icon="inline-start" /> Open website
             </Button>
           )}
@@ -116,7 +136,9 @@ function NavButton({ active, onClick, icon: Icon, children }) {
       onClick={onClick}
       className={cn(
         "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors",
-        active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+        active
+          ? "bg-primary text-primary-foreground"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
       <Icon className="size-4" />
