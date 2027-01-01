@@ -33,3 +33,7 @@ There is no test suite and no linter (Next 16 removed `next lint`). `pnpm build`
   - `app/studymaterial/layout.js` wraps all of them in a `.study` class. Its rules in `globals.css` style the list links, titles and Drive iframes, so the many copy-paste course pages don't need per-page styling. The legacy `head_text`/`flex-center` classes they use are kept as `@utility` definitions.
   - Each semester page lists its course links by hand. Adding a course means creating its page directory and also adding the link to the semester page.
   - Course pages contain one block per module, with the syllabus bullets and a Google Drive `/preview` iframe. Many course and `Notes/page.js` pages are still placeholder stubs.
+
+## Content data
+
+Page content lives in `data/*.js` (team, events, projects, clubs, achievements, stats). Components import it; don't put content back inline. Entries marked `sample: true` are placeholders added to fill out the design; `grep -rn "sample: true" data/` lists them. Icons are referenced by name and resolved through `lib/icons.js`. Items without an image get a `GeneratedCover`. Faculty data is still inline in `components/faculty/facultycard.jsx`.

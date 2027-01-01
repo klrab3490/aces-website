@@ -19,6 +19,7 @@ export function ImageCarousel({ slides, delay = 3000 }) {
       centeredSlides
       slidesPerView="auto"
       loop={slides.length >= 6}
+      initialSlide={slides.length >= 6 ? 0 : Math.floor(slides.length / 2)}
       autoplay={{ delay, disableOnInteraction: false, pauseOnMouseEnter: true }}
       coverflowEffect={{ rotate: 0, stretch: 0, depth: 140, modifier: 1.2, slideShadows: false }}
       pagination={{ clickable: true }}

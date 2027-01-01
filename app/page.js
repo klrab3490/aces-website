@@ -1,5 +1,10 @@
 import { CalendarDays, GraduationCap, Lightbulb, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/home/hero";
+import { Stats } from "@/components/home/stats";
+import ProjectCard from "@/components/project/projectcard";
+import { Button } from "@/components/ui/button";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/page-header";
 import EventCard from "@/components/eventcard/eventcard";
@@ -21,6 +26,10 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <Reveal className="-mt-8">
+        <Stats />
+      </Reveal>
 
       <section className="py-16">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -51,7 +60,7 @@ export default function Home() {
       </section>
 
       <section className="py-16">
-        <SectionHeading eyebrow="What's next" title="Upcoming events" />
+        <SectionHeading eyebrow="Recent" title="Latest events" />
         <Reveal>
           <EventCard />
         </Reveal>
@@ -64,9 +73,19 @@ export default function Home() {
 
       <section className="py-16">
         <SectionHeading eyebrow="Proud moments" title="Department achievements" />
-        <Reveal>
-          <AchievementCard />
-        </Reveal>
+        <AchievementCard />
+      </section>
+
+      <section className="py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading eyebrow="Showcase" title="Featured projects" className="mb-0" />
+          <Button variant="outline" render={<Link href="/project" />} nativeButton={false}>
+            All projects <ArrowRight data-icon="inline-end" />
+          </Button>
+        </div>
+        <div className="mt-8">
+          <ProjectCard limit={3} />
+        </div>
       </section>
     </>
   );
