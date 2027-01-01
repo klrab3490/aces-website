@@ -1,106 +1,45 @@
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import s1w from '@components/studymaterial/ico/s1w.png'
-import s2w from '@components/studymaterial/ico/s2w.png'
-import s3w from '@components/studymaterial/ico/s3w.png'
-import s4w from '@components/studymaterial/ico/s4w.png'
-import s5w from '@components/studymaterial/ico/s5w.png'
-import s6w from '@components/studymaterial/ico/s6w.png'
-import s7w from '@components/studymaterial/ico/s7w.png'
-import s8w from '@components/studymaterial/ico/s8w.png'
-import s1b from '@components/studymaterial/ico/s1b.png'
-import s2b from '@components/studymaterial/ico/s2b.png'
-import s3b from '@components/studymaterial/ico/s3b.png'
-import s4b from '@components/studymaterial/ico/s4b.png'
-import s5b from '@components/studymaterial/ico/s5b.png'
-import s6b from '@components/studymaterial/ico/s6b.png'
-import s7b from '@components/studymaterial/ico/s7b.png'
-import s8b from '@components/studymaterial/ico/s8b.png'
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-const Widget = ({ type }) => {
-    let data;
+import s1w from "./ico/s1w.png";
+import s2w from "./ico/s2w.png";
+import s3w from "./ico/s3w.png";
+import s4w from "./ico/s4w.png";
+import s5w from "./ico/s5w.png";
+import s6w from "./ico/s6w.png";
+import s7w from "./ico/s7w.png";
+import s8w from "./ico/s8w.png";
+import s1b from "./ico/s1b.png";
+import s2b from "./ico/s2b.png";
+import s3b from "./ico/s3b.png";
+import s4b from "./ico/s4b.png";
+import s5b from "./ico/s5b.png";
+import s6b from "./ico/s6b.png";
+import s7b from "./ico/s7b.png";
+import s8b from "./ico/s8b.png";
 
-    switch (type) {
-        case "1":
-            data = {
-                title: "Semester 1",
-                link: (<Link href={"/studymaterial/S1"} >Semester 1</Link>),
-                link3: (<Link href={"#"} >Semester 1 : Syllabus</Link>),
-                icon: (<Image src={s1w} alt="Semester 1" width={100} height={100} />),
-            };break;
-
-        case '2':
-            data = {
-                title: "Semester 2",
-                link: (<Link href={"/studymaterial/S2"} >Semester 2</Link>),
-                link3: (<Link href={"#"} >Semester 2 : Syllabus</Link>),
-                icon: (<Image src={s2w} alt="Semester 2" width={100} height={100} />),
-            };break;
-        
-        case '3':
-            data = {
-                title: "Semester 3",
-                link: (<Link href={"/studymaterial/S3"} >Semester 3</Link>),
-                link3: (<Link href={"#"} >Semester 3 : Syllabus</Link>),
-                icon: (<Image src={s3w} alt="Semester 3" width={100} height={100} />),
-            };break;
-        
-        case "4":
-            data = {
-                title: "Semester 4",
-                link: (<Link href={"/studymaterial/S4"} >Semester 4</Link>),
-                link3: (<Link href={"#"} >Semester 4 : Syllabus</Link>),
-                icon: (<Image src={s4w} alt="Semester 4" width={100} height={100} />),
-            };break;
-
-        case "5":
-            data = {
-                title: "Semester 5",
-                link: (<Link href={"/studymaterial/S5"} >Semester 5</Link>),
-                link3: (<Link href={"#"} >Semester 5 : Syllabus</Link>),
-                icon: (<Image src={s5w} alt="Semester 5" width={100} height={100} />),
-            };break;
-
-        case "6":
-            data = {
-                title: "Semester 6",
-                link: (<Link href={"/studymaterial/S6"} >Semester 6</Link>),
-                link3: (<Link href={"#"} >Semester 6 : Syllabus</Link>),
-                icon: (<Image src={s6w} alt="Semester 6" width={100} height={100} />),
-            };break;
-        
-        case "7":
-            data = {
-                title: "Semester 7",
-                link: (<Link href={"/studymaterial/S7"} >Semester 7</Link>),
-                link3: (<Link href={"#"} >Semester 7 : Syllabus</Link>),
-                icon: (<Image src={s7w} alt="Semester 7" width={100} height={100} />),
-            };break;
-        
-        case "8":
-            data = {
-                title: "Semester 8",
-                link: (<Link href={"/studymaterial/S8"} >Semester 8</Link>),
-                link3: (<Link href={"#"} >Semester 8 : Syllabus</Link>),
-                icon: (<Image src={s8w} alt="Semester 8" width={100} height={100} />),
-            };break;
-    };
-
-    return (
-        <div className='p-2'>
-            <div className='widget'>
-                <div className='left'>
-                    <div className='title'> {data.title} </div>
-                    <div className='link'> {data.link} </div>
-                </div>
-                <div className='right'>
-                    <div className='icon'> {data.icon} </div>
-                    <div className='link'> {data.link3} </div>
-                </div>
-            </div>
-        </div>
-    )
+// Light-theme (w) and dark-theme (b) badge per semester.
+const icons = {
+  1: [s1w, s1b], 2: [s2w, s2b], 3: [s3w, s3b], 4: [s4w, s4b],
+  5: [s5w, s5b], 6: [s6w, s6b], 7: [s7w, s7b], 8: [s8w, s8b],
 };
 
-export default Widget;
+export default function Widget({ semester }) {
+  const [light, dark] = icons[semester];
+
+  return (
+    <Link
+      href={`/studymaterial/S${semester}`}
+      className="group flex h-full flex-col items-center rounded-2xl border bg-card p-6 text-center transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
+    >
+      <Image src={light} alt="" width={112} height={112} className="transition-transform duration-300 group-hover:scale-105 dark:hidden" />
+      <Image src={dark} alt="" width={112} height={112} className="hidden transition-transform duration-300 group-hover:scale-105 dark:block" />
+      <h2 className="mt-4 text-lg font-semibold">Semester {semester}</h2>
+      <span className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors group-hover:text-primary">
+        Notes, question papers &amp; labs
+        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
+  );
+}

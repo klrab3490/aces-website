@@ -1,106 +1,73 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-// images
+import { ArrowUpRight, Download } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
+import { Button } from "@/components/ui/button";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
+
 import cs_alert from "./img/cs-alert-system.png";
 import mobilEASE from "./img/mobilEASE.jpg";
 
-const ProjectCard = () => {
-  const project = [
-    // {
-    //     pimg: "",
-    //     pid: "" ,
-    //     pname: "" ,
-    //     pdesc: "" ,
-    //     git_link: "" ,
-    //     web_link: "" ,
-    //     add_link: "" ,
-    // },
-    {
-      pimg: cs_alert,
-      pid: "1",
-      pname: "CS Library Alert System",
-      pdesc:
-        "Basically, this system is introduced so that all the students could search for the needed books in the library and take them for reference. If a book is found but not in the library, we can add it to the cart for notification and then collect it when it's available in the library. It also informs us about our book return dates as well.",
-      git_link: "https://github.com/klrab3490/cs-library-alert-system",
-      web_link: "https://cs-library-alert-system.vercel.app/",
-      app_link: "",
-    },
-    {
-      pimg: mobilEASE,
-      pid: "2",
-      pname: "mobilEASE",
-      pdesc:
-        "A Web-Based Traffic Complaint System that can be used by citizens for reporting various traffic and civic issues. ",
-      git_link: "https://github.com/vivekkj123/mobilEASE",
-      web_link: "https://mobilease.vercel.app/",
-      app_link: "",
-    },
-    {
-      pimg: mobilEASE,
-      pid: "2",
-      pname: "mobilEASE",
-      pdesc:
-        "A Web-Based Traffic Complaint System that can be used by citizens for reporting various traffic and civic issues. ",
-      git_link: "https://github.com/vivekkj123/mobilEASE",
-      web_link: "https://mobilease.vercel.app/",
-      app_link: "",
-    },
-  ];
+// Add a project: { id, image, name, description, github, website?, app? }
+const projects = [
+  {
+    id: "cs-library-alert-system",
+    image: cs_alert,
+    name: "CS Library Alert System",
+    description:
+      "Lets students search the library for the books they need. If a book is currently out, add it to your cart to be notified when it's back. It also reminds you of your book return dates.",
+    github: "https://github.com/klrab3490/cs-library-alert-system",
+    website: "https://cs-library-alert-system.vercel.app/",
+  },
+  {
+    id: "mobilease",
+    image: mobilEASE,
+    name: "mobilEASE",
+    description:
+      "A web-based traffic complaint system that citizens can use to report various traffic and civic issues.",
+    github: "https://github.com/vivekkj123/mobilEASE",
+    website: "https://mobilease.vercel.app/",
+  },
+];
+
+const external = { target: "_blank", rel: "noreferrer" };
+
+export default function ProjectCard() {
   return (
-    <div className="p-5">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {project.map((item) => (
-          <div
-            key={item.id}
-            className="projectcard p-4 bg-gray-300 shadow-md rounded flex flex-col justify-between"
-          >
-            <div>
+    <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p) => (
+        <StaggerItem key={p.id}>
+          <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:shadow-xl">
+            <div className="overflow-hidden border-b bg-muted">
               <Image
-                src={item.pimg}
-                width={578}
-                alt={item.id}
-                className="flex-center"
+                src={p.image}
+                alt={p.name}
+                placeholder="blur"
+                className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
               />
             </div>
-            <h1 className=" text-xl font-satoshi font-semibold flex-center">
-              {item.pname}
-            </h1>
-            <h1 className="text-gray-600  flex-center">{item.pdesc}</h1>
-            <div className="flex-center">
-              <Link
-                href={item.git_link}
-                className="px-4 py-2 mt-4 mr-2 text-white border-black bg-black rounded hover:bg-gray-200"
-              >
-                Github
-              </Link>
-              {item.web_link ? (
-                <Link
-                  href={item.web_link}
-                  className="px-4 py-2 mt-4 text-white bg-blue-500 rounded hover:bg-blue-600"
-                >
-                  Website
-                </Link>
-              ) : (
-                ""
-              )}
-              {item.app_link ? (
-                <Link
-                  href={item.app_link}
-                  className="px-4 py-2 mt-4 text-white bg-blue-500 rounded hover:bg-blue-600"
-                >
-                  App Download
-                </Link>
-              ) : (
-                ""
-              )}
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="text-xl font-semibold">{p.name}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" render={<a href={p.github} {...external} />} nativeButton={false}>
+                  <FaGithub data-icon="inline-start" /> Code
+                </Button>
+                {p.website && (
+                  <Button size="sm" render={<a href={p.website} {...external} />} nativeButton={false}>
+                    Live site <ArrowUpRight data-icon="inline-end" />
+                  </Button>
+                )}
+                {p.app && (
+                  <Button size="sm" variant="secondary" render={<a href={p.app} {...external} />} nativeButton={false}>
+                    <Download data-icon="inline-start" /> App
+                  </Button>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
+          </article>
+        </StaggerItem>
+      ))}
+    </Stagger>
   );
-};
-
-export default ProjectCard;
+}

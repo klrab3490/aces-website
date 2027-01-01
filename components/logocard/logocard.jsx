@@ -1,39 +1,32 @@
-"use client";
-import React from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { Bot, Brush, Camera, Code2, ShieldCheck, Smartphone, Trophy } from "lucide-react";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-import '@styles/logocard.module.css';
+const clubs = [
+  { name: "Media Cell", icon: Camera },
+  { name: "AI/ML Club", icon: Bot },
+  { name: "Android Club", icon: Smartphone },
+  { name: "Software Club", icon: Code2 },
+  { name: "Cyber Security Club", icon: ShieldCheck },
+  { name: "Sports Club", icon: Trophy },
+  { name: "Arts Club", icon: Brush },
+];
 
-import { Autoplay, Pagination } from 'swiper/modules';
-
-const LogoCard = () => {
-    return(
-        <section className='mt-6 flex items-center justify-center'>
-            <div className='container h-10'>
-                <Swiper
-                    loop={true}
-                    autoplay={{
-                        delay: 2500,
-                        disableOnInteraction: false,
-                    }}  
-                    modules={[ Pagination, Autoplay ]}
-                    className="mySwiper h-30 w-30 flex items-center justify-center"
-                >
-                    <SwiperSlide><center> ACES Media Cell </center></SwiperSlide>
-                    <SwiperSlide><center> ACES AI/ML Club </center></SwiperSlide>
-                    <SwiperSlide><center> ACES Android Club </center></SwiperSlide>
-                    <SwiperSlide><center> ACES Software Club </center></SwiperSlide>
-                    <SwiperSlide><center> ACES Cyber Security Club </center></SwiperSlide>
-                    <SwiperSlide><center> ACES Sports Club </center></SwiperSlide>
-                    <SwiperSlide><center> ACES Arts Club </center></SwiperSlide>
-                </Swiper>
-            </div> 
-        </section>
-    )
+export default function LogoCard() {
+  return (
+    <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {clubs.map(({ name, icon: Icon }) => (
+        <StaggerItem key={name}>
+          <div className="group flex h-full items-center gap-3 rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <Icon className="size-5" />
+            </span>
+            <span className="text-sm font-medium">
+              <span className="block text-xs text-muted-foreground">ACES</span>
+              {name}
+            </span>
+          </div>
+        </StaggerItem>
+      ))}
+    </Stagger>
+  );
 }
-
-export default LogoCard;
