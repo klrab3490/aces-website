@@ -4,7 +4,7 @@ import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
 import { navLinks } from "@/lib/nav";
 
 const socials = [
-  { href: "https://www.instagram.com/_a_c_e_s._/", label: "Instagram", icon: FaInstagram },
+  { href: "https://www.instagram.com/aces_scet/", label: "Instagram", icon: FaInstagram },
   { href: "https://www.linkedin.com/in/aces2022/", label: "LinkedIn", icon: FaLinkedin },
   { href: "https://github.com/aces2022", label: "GitHub", icon: FaGithub },
 ];

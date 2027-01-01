@@ -10,6 +10,7 @@
 
   <p>
     <a href="https://aces-web.vercel.app"><strong>Live site</strong></a> ·
+    <a href="https://www.instagram.com/aces_scet/">Instagram</a> ·
     <a href="CONTRIBUTING.md">Contributing</a> ·
     <a href="https://github.com/klrab3490/aces-website/issues/new/choose">Report an issue</a>
   </p>
