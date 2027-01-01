@@ -81,7 +81,7 @@ const page = () => {
                     <ul className='ml-5 mb-5 list-disc'>
                         <li>Shift Registers - Serial In Serial Out, Serial In Parallel Out, Bidirectional Shift Register with Parallel load</li>
                         <li>Ring Counter, Johnson Counter - timing sequences and state diagrams</li>
-                        <li>Algorithms for addition and subtraction of binary numbers in signed magnitude and 2's complement representations</li>
+                        <li>Algorithms for addition and subtraction of binary numbers in signed magnitude and 2’s complement representations</li>
                         <li>Algorithm for addition and subtraction of BCD numbers</li>
                         <li>Representation of floating-point numbers, Algorithm for addition and subtraction of floating-point numbers</li>
                     </ul>

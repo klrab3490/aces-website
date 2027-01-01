@@ -85,7 +85,7 @@ const page = () => {
                         <li>Semigroup and monoid - cyclic monoid, sub semigroup and sub monoid, Homomorphism and Isomorphism of Semigroup and monoids</li>
                         <li>Group- Elementary properties, subgroup, the symmetric group on three symbols, The direct product of two groups, Group Homomorphism, Isomorphism of groups, Cyclicgroup</li>
                         <li>Rightcosets - Leftcosets</li>
-                        <li>Lagrange's Theorem</li>
+                        <li>Lagrange’s Theorem</li>
                     </ul>
                 </div>
                 <div className='flex items-center justify-center'>

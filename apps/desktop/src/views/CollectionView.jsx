@@ -27,19 +27,29 @@ export function CollectionView({ collectionKey }) {
   const hasImages = config.fields.some((f) => f.type === "image");
   const hasIcon = config.fields.some((f) => f.type === "icon");
 
+  const fetchRows = useCallback(
+    () => supabase.from(config.table).select("*").order("sort_order").order("created_at"),
+    [config.table],
+  );
+
   const load = useCallback(async () => {
-    const { data, error } = await supabase
-      .from(config.table)
-      .select("*")
-      .order("sort_order")
-      .order("created_at");
+    const { data, error } = await fetchRows();
     if (error) return toast.error(error.message);
     setRows(data);
-  }, [config.table]);
+  }, [fetchRows]);
 
+  // Ignore a response that arrives after the user has switched to another collection.
   useEffect(() => {
-    load();
-  }, [load]);
+    let current = true;
+    fetchRows().then(({ data, error }) => {
+      if (!current) return;
+      if (error) toast.error(error.message);
+      else setRows(data);
+    });
+    return () => {
+      current = false;
+    };
+  }, [fetchRows]);
 
   const filtered = useMemo(() => {
     if (!rows) return null;

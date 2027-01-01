@@ -10,11 +10,7 @@ function Counter({ value, suffix }) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setDisplay(value);
-      return;
-    }
+    if (!inView || reduce) return;
     const controls = animate(0, value, {
       duration: 1.4,
       ease: [0.22, 1, 0.36, 1],
@@ -25,7 +21,7 @@ function Counter({ value, suffix }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display}
+      {reduce && inView ? value : display}
       {suffix}
     </span>
   );

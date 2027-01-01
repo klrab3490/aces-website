@@ -6,20 +6,30 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/lib/supabase";
 
+const fetchEditors = () => supabase.from("editors").select("*").order("added_at");
+
 export function EditorsView({ currentEmail }) {
   const [editors, setEditors] = useState([]);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("editor");
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase.from("editors").select("*").order("added_at");
+    const { data, error } = await fetchEditors();
     if (error) toast.error(error.message);
     else setEditors(data);
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let current = true;
+    fetchEditors().then(({ data, error }) => {
+      if (!current) return;
+      if (error) toast.error(error.message);
+      else setEditors(data);
+    });
+    return () => {
+      current = false;
+    };
+  }, []);
 
   async function add(e) {
     e.preventDefault();
