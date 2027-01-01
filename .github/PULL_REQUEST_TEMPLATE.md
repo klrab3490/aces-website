@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] `pnpm build` passes (and `pnpm --filter desktop build` if I changed the desktop app)
+- [ ] `pnpm check` passes (lint, formatting, website and desktop builds)
 - [ ] I checked the changed pages in the Vercel preview
 - [ ] Database changes include a migration, and `supabase db advisors` is clean
 - [ ] No secrets, private data or content I don't have the right to share

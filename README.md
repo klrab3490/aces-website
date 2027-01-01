@@ -87,8 +87,11 @@ Sign-in codes sent by the local stack appear in Mailpit at http://127.0.0.1:5432
 | Command                             | What it does                                                  |
 | ----------------------------------- | ------------------------------------------------------------- |
 | `pnpm dev`                          | Run the website in development                                |
-| `pnpm build`                        | Production build of the website (this is the main check)      |
+| `pnpm build`                        | Production build of the website                               |
 | `pnpm start`                        | Serve the production build                                    |
+| `pnpm lint`                         | Lint with ESLint (`pnpm lint:fix` to fix)                     |
+| `pnpm format`                       | Format with Prettier (`pnpm format:check` to verify)          |
+| `pnpm check`                        | Lint, format check and both builds, as CI runs them           |
 | `pnpm desktop`                      | Run ACES Manager with hot reload                              |
 | `pnpm --filter desktop tauri build` | Build the desktop app installer                               |
 | `pnpm seed`                         | Copy `data/*.js` into Supabase (`--reset`, `--admin <email>`) |

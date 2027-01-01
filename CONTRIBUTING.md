@@ -37,9 +37,10 @@ Supabase or run it locally.
 1. **Fork** the repo and create a branch from `main`, named for the change:
    `fix/broken-s3-links`, `feat/event-filters`, `content/s4-notes`, `docs/setup-guide`.
 2. **Make your change.** Keep each pull request to one topic.
-3. **Check it builds:** `pnpm build` (and `pnpm --filter desktop build` if you touched the desktop app).
-   There's no test suite yet, so also click through the pages you changed, in light and dark mode
-   and on a narrow window.
+3. **Check it:** run `pnpm check`. It lints, checks formatting and builds the website and the desktop
+   app, the same as CI. `pnpm format` and `pnpm lint:fix` fix most problems automatically. There's no
+   test suite yet, so also click through the pages you changed, in light and dark mode and on a narrow
+   window.
 4. **Commit** using [Conventional Commits](https://www.conventionalcommits.org):
    `feat: add event filters`, `fix: correct CST201 module 3 link`, `docs: clarify setup`.
 5. **Open a pull request** against `main` and fill in the template. Include screenshots for visual changes.
@@ -50,6 +51,8 @@ automatically. Each PR gets a Vercel preview link, which is the easiest way to r
 
 ## Code guidelines
 
+- Formatting is handled by Prettier (with Tailwind class sorting), so don't hand-format. Install the
+  Prettier and ESLint extensions in your editor to format on save.
 - The website is plain JavaScript/JSX. Follow the patterns in [`CLAUDE.md`](CLAUDE.md), which describes the architecture.
 - Use the `@/` import alias and the existing shadcn/ui components in `components/ui`.
 - Style with Tailwind theme tokens (`bg-background`, `text-muted-foreground`, `text-primary`), not
