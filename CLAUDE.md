@@ -16,6 +16,8 @@ pnpm dev         # dev server at http://localhost:3000
 pnpm build       # production build; use this to verify changes
 pnpm start       # serve the production build
 pnpm dlx shadcn@latest add <component>   # add a shadcn/ui component
+pnpm desktop     # run the ACES Manager desktop app (Tauri dev)
+pnpm seed        # copy data/*.js into Supabase (see below)
 ```
 
 There is no test suite and no linter (Next 16 removed `next lint`). `pnpm build` is the check.
@@ -34,6 +36,16 @@ There is no test suite and no linter (Next 16 removed `next lint`). `pnpm build`
   - Each semester page lists its course links by hand. Adding a course means creating its page directory and also adding the link to the semester page.
   - Course pages contain one block per module, with the syllabus bullets and a Google Drive `/preview` iframe. Many course and `Notes/page.js` pages are still placeholder stubs.
 
-## Content data
+## Content and the CMS
 
-Page content lives in `data/*.js` (team, events, projects, clubs, achievements, stats). Components import it; don't put content back inline. Entries marked `sample: true` are placeholders added to fill out the design; `grep -rn "sample: true" data/` lists them. Icons are referenced by name and resolved through `lib/icons.js`. Items without an image get a `GeneratedCover`. Faculty data is still inline in `components/faculty/facultycard.jsx`.
+This repo is a pnpm workspace: the website at the root, `apps/desktop` (the ACES Manager desktop app, Tauri 2 + Vite + React + shadcn), and `packages/content` (the shared content model and seed script).
+
+- **Source of content:** the hosted Supabase project `aces-website` (ref `wojmloemunwtobsklqyk`, ap-south-1). Schema and RLS are in `supabase/migrations/`; auth settings (allow-list hook, OTP email template) are in `supabase/config.jsonc`. The repo is linked, so `supabase db push --remote` and `supabase config push --remote` target production.
+- **Website reads** go through `lib/content.js` (server-only), which fetches published rows over PostgREST with the publishable key and the `content` cache tag. Pages are async server components that pass data to components as props. If the Supabase env vars are missing or the fetch fails, it falls back to `data/*.js`, so the site always builds.
+- **Publishing:** the desktop app calls `POST /api/revalidate` with the editor's access token after each save. The route checks editor access by reading `editors` with that token (RLS only returns rows to editors), then runs `revalidateTag("content", "max")`.
+- **Access model:** `public.editors` is the allow-list (`editor` or `admin`). The `before-user-created` hook `public.hook_editor_allowlist` rejects sign-ups from other emails. RLS helpers `private.is_editor()`/`private.is_admin()` key off the verified JWT email claim. Visitors can read rows where `published`; editors can read and write everything; admins manage `editors`. Images go in the public `media` bucket.
+- **Changing the content model:** add a migration (`supabase migration new <name>`), update `packages/content/collections.js` (the desktop forms are generated from it), the row mapper in `lib/content.js`, the seed mapping in `packages/content/scripts/seed.mjs`, and the fallback file in `data/`.
+- **`data/*.js`** is the fallback and the seed source. Entries marked `sample: true` become `is_sample` rows (shown with a "Sample" badge in the app). `pnpm seed` copies `data/` into Supabase (it needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY`; `--reset` replaces rows, `--admin <email>` adds an admin).
+- Icons are referenced by name and resolved through `lib/icons.js` (website) and `apps/desktop/src/lib/icons.js`; the allowed names are `ICONS` in `packages/content/collections.js`.
+- **Env:** see `.env.example`. The website needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, including in Vercel. The desktop app reads `VITE_*` from the root `.env.local` at build time.
+- **Local Supabase:** `supabase start` runs the full stack in Docker with the migration applied. The local mail catcher (Mailpit) at http://127.0.0.1:54324 shows OTP emails.

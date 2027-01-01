@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
-import { stats } from "@/data/stats";
 
 function Counter({ value, suffix }) {
   const ref = useRef(null);
@@ -32,7 +31,7 @@ function Counter({ value, suffix }) {
   );
 }
 
-export function Stats() {
+export function Stats({ stats }) {
   return (
     <dl className="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-2xl border bg-card sm:grid-cols-4 sm:divide-y-0">
       {stats.map(({ value, suffix, label }) => (

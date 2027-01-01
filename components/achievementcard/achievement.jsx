@@ -1,8 +1,7 @@
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import { achievements } from "@/data/achievements";
 import { getIcon } from "@/lib/icons";
 
-export default function AchievementCard() {
+export default function AchievementCard({ achievements }) {
   return (
     <Stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {achievements.map(({ title, detail, icon, year }) => {

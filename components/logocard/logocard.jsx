@@ -1,8 +1,7 @@
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import { clubs } from "@/data/clubs";
 import { getIcon } from "@/lib/icons";
 
-export default function LogoCard() {
+export default function LogoCard({ clubs }) {
   return (
     <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {clubs.map(({ name, icon, description }) => {

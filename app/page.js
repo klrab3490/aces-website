@@ -11,6 +11,8 @@ import EventCard from "@/components/eventcard/eventcard";
 import LogoCard from "@/components/logocard/logocard";
 import AchievementCard from "@/components/achievementcard/achievement";
 
+import { getAchievements, getClubs, getEvents, getProjects, getStats } from "@/lib/content";
+
 export const metadata = {
   title: { absolute: "ACES · CSE Association, Sahrdaya College" },
 };
@@ -22,13 +24,17 @@ const pillars = [
   { icon: CalendarDays, title: "Community", text: "Technical, cultural and social-welfare activities all year round." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const [stats, events, clubs, achievements, projects] = await Promise.all([
+    getStats(), getEvents(), getClubs(), getAchievements(), getProjects(),
+  ]);
+
   return (
     <>
       <Hero />
 
       <Reveal className="-mt-8">
-        <Stats />
+        <Stats stats={stats} />
       </Reveal>
 
       <section className="py-16">
@@ -62,18 +68,18 @@ export default function Home() {
       <section className="py-16">
         <SectionHeading eyebrow="Recent" title="Latest events" />
         <Reveal>
-          <EventCard />
+          <EventCard events={events} />
         </Reveal>
       </section>
 
       <section className="py-16">
         <SectionHeading eyebrow="Groups" title="Clubs & cells" description="Find your people. Each club runs its own sessions, projects and events." />
-        <LogoCard />
+        <LogoCard clubs={clubs} />
       </section>
 
       <section className="py-16">
         <SectionHeading eyebrow="Proud moments" title="Department achievements" />
-        <AchievementCard />
+        <AchievementCard achievements={achievements} />
       </section>
 
       <section className="py-16">
@@ -84,7 +90,7 @@ export default function Home() {
           </Button>
         </div>
         <div className="mt-8">
-          <ProjectCard limit={3} />
+          <ProjectCard projects={projects} limit={3} />
         </div>
       </section>
     </>

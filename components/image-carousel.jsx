@@ -34,7 +34,7 @@ export function ImageCarousel({ slides, delay = 3000 }) {
               alt={slide.alt}
               className="aspect-square w-full object-cover"
               sizes="(min-width: 640px) 360px, 280px"
-              placeholder="blur"
+              placeholder={typeof slide.image === "object" ? "blur" : "empty"}
             />
             {(slide.caption || slide.action) && (
               <figcaption className="flex items-center justify-between gap-3 p-4">

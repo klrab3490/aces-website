@@ -1,12 +1,16 @@
 import FacultyCard from "@/components/faculty/facultycard";
 import { PageHeader } from "@/components/page-header";
 
+import { getFaculty } from "@/lib/content";
+
 export const metadata = {
   title: "Faculty",
   description: "Faculty and staff of the Department of Computer Science and Engineering.",
 };
 
-export default function FacultyPage() {
+export default async function FacultyPage() {
+  const faculty = await getFaculty();
+
   return (
     <>
       <PageHeader
@@ -14,7 +18,7 @@ export default function FacultyPage() {
         title="Faculty & staff"
         description="The Department of Computer Science and Engineering at Sahrdaya College of Engineering & Technology."
       />
-      <FacultyCard />
+      <FacultyCard faculty={faculty} />
     </>
   );
 }

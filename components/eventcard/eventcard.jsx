@@ -1,10 +1,9 @@
 "use client";
 
 import { ImageCarousel } from "@/components/image-carousel";
-import { events } from "@/data/events";
 
 // Poster carousel of the events that have artwork.
-export default function EventCard() {
+export default function EventCard({ events }) {
   return (
     <ImageCarousel
       slides={events
