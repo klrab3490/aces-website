@@ -171,7 +171,7 @@
 
     // Store vector embeddings in S3 for large and durable datasets
     "vector": {
-      "enabled": true,
+      "enabled": false,
       "max_buckets": 10,
       "max_indexes": 5,
 
@@ -186,7 +186,7 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "env(SUPABASE_AUTH_SITE_URL)",
+    "site_url": "https://aces-web.vercel.app",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
@@ -283,6 +283,8 @@
       // },
 
       // Sign-in emails carry a one-time code for the desktop app.
+      // On the hosted free plan, custom templates need a custom SMTP provider (set in the dashboard)
+      // before `supabase config push --remote` will succeed. See apps/desktop/README.md.
       "template": {
         "magic_link": {
           "subject": "Your ACES Manager sign-in code",

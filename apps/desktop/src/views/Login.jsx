@@ -47,7 +47,7 @@ export function Login() {
         <img src={logoWhite} alt="" className="mx-auto hidden h-12 dark:block" />
         <h1 className="mt-5 text-center text-xl font-bold">ACES Manager</h1>
         <p className="mt-1 text-center text-sm text-muted-foreground">
-          {step === "email" ? "Sign in with your editor email." : `Enter the 6-digit code sent to ${email}.`}
+          {step === "email" ? "Sign in with your editor email." : `Enter the code sent to ${email}.`}
         </p>
 
         {step === "email" ? (
@@ -67,7 +67,7 @@ export function Login() {
               autoComplete="one-time-code"
               autoFocus
               required
-              maxLength={6}
+              maxLength={10}
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
               className="h-12 text-center font-heading text-2xl tracking-[0.5em]"

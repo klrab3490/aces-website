@@ -2,6 +2,16 @@
   "name": "aces-website",
   "version": "0.2.0",
   "private": true,
+  "description": "Website of ACES, the CSE department association at Sahrdaya College of Engineering & Technology",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klrab3490/aces-website.git"
+  },
+  "homepage": "https://aces-web.vercel.app",
+  "engines": {
+    "node": ">=22"
+  },
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "next dev",

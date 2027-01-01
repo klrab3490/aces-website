@@ -1,0 +1,37 @@
+name: Content update
+description: Ask for an event, project, team member, faculty detail or study material to be added or corrected
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Editors can make most of these changes directly in ACES Manager. Please don't post private
+        details (phone numbers, personal emails) here without the person's permission.
+  - type: dropdown
+    id: type
+    attributes:
+      label: What needs updating?
+      options:
+        - Event
+        - Project
+        - Team member
+        - Faculty
+        - Achievement
+        - Study material
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The new or corrected text, links and dates. Attach images if needed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Permission
+      options:
+        - label: I have the right to share this content, and anyone named or pictured has agreed to it being published
+          required: true

@@ -1,0 +1,39 @@
+name: Bug report
+description: Something on the website or in ACES Manager is broken or looks wrong
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Website
+        - Study materials (broken link, missing file, wrong content)
+        - ACES Manager (desktop app)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://aces-web.vercel.app/studymaterial/S3
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead? Screenshots help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+  - type: input
+    id: env
+    attributes:
+      label: Browser / device / OS
+      placeholder: Chrome 140 on Android, or macOS 26 for the desktop app
